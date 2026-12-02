@@ -4,7 +4,7 @@ import profileData from '@/lib/data/profile.json';
 export async function GET() {
   try {
     return NextResponse.json(profileData.profile);
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to fetch profile' },
       { status: 500 }

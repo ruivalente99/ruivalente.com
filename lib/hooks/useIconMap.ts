@@ -1,14 +1,13 @@
-import { 
-  SiReact, 
-  SiNextdotjs, 
-  SiTypescript, 
+import type { ComponentType } from "react";
+import {
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
   SiTailwindcss,
   SiNodedotjs,
   SiGraphql,
   SiDocker,
-  SiAmazon,
   SiJest,
-  SiStackblitz as DefaultIcon,
   SiBootstrap,
   SiIonic,
   SiAngular,
@@ -16,7 +15,7 @@ import {
   SiServerless,
   SiJira,
   SiGitkraken,
-  SiSonarqube,
+  SiSonarqubeserver,
   SiDbeaver,
   SiJenkins,
   SiDarkreader,
@@ -26,21 +25,39 @@ import {
   SiWarp,
   SiMui,
   SiHtml5,
-  SiCss3,
+  SiCss,
   SiTrpc,
   SiGit,
   SiGithubactions,
   SiWebpack,
-  SiAnthropic
+  SiAnthropic,
 } from "react-icons/si";
 import { DiLinux } from "react-icons/di";
 import { GiLightSabers, GiSpaceship, GiMeepleArmy, GiMightyForce, GiDeathStar, GiVampireDracula } from "react-icons/gi";
-import { FaFistRaised } from "react-icons/fa";
+import { FaAws, FaFistRaised } from "react-icons/fa";
 import { VscVscode } from "react-icons/vsc";
-import { Sun, Moon, Laptop, Terminal, Palette, Sparkles, Wand2, Bot, Zap, Heart, Workflow, CheckSquare, MonitorSmartphone, Component, Network, RefreshCw, Orbit } from "lucide-react";
+import {
+  Sun,
+  Moon,
+  Laptop,
+  Terminal,
+  Palette,
+  Sparkles,
+  Wand2,
+  Bot,
+  Zap,
+  Heart,
+  Workflow,
+  CheckSquare,
+  MonitorSmartphone,
+  Component,
+  Network,
+  RefreshCw,
+  Orbit,
+} from "lucide-react";
 
 type IconMap = {
-  [key: string]: React.ComponentType;
+  [key: string]: ComponentType<{ className?: string; role?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 };
 
 const map: IconMap = {
@@ -58,8 +75,8 @@ const map: IconMap = {
   jira: SiJira,
   gitkraken: SiGitkraken,
   docker: SiDocker,
-  aws: SiAmazon,
-  sonarqube: SiSonarqube,
+  aws: FaAws,
+  sonarqube: SiSonarqubeserver,
   jest: SiJest,
   vscode: VscVscode,
   dbeaver: SiDbeaver,
@@ -81,10 +98,9 @@ const map: IconMap = {
   wand: Wand2,
   dracula: GiVampireDracula,
   retro: SiRetroarch,
-  // New Skills from Resume
   mui: SiMui,
   html5: SiHtml5,
-  css3: SiCss3,
+  css3: SiCss,
   trpc: SiTrpc,
   git: SiGit,
   githubactions: SiGithubactions,
@@ -95,7 +111,6 @@ const map: IconMap = {
   responsive: MonitorSmartphone,
   components: Component,
   restapi: Network,
-  // AI Tools
   githubcopilot: SiGithubcopilot,
   antigravity: Orbit,
   claudecode: SiAnthropic,
@@ -104,12 +119,13 @@ const map: IconMap = {
   kiro: Bot,
   lovable: Heart,
   bot: Bot,
-  ai: Zap
+  ai: Zap,
 };
+
 export const useIconMap = () => {
   return map;
 };
 
 export const getIcon = (iconName: string) => {
-    return map[iconName] || Palette;
-}
+  return map[iconName] || Palette;
+};

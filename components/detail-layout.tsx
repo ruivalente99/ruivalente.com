@@ -1,12 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowLeft, Github, Globe, Calendar, Building, GraduationCap, Award, Code2 } from "lucide-react";
+import { ArrowLeft, Globe, Calendar, Building, GraduationCap, Award, Code2 } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { ReactNode } from "react";
+import { useAnimation } from "@/lib/animation/context";
 
 export interface ActionButton {
   label: string;
@@ -49,6 +51,7 @@ export function DetailLayout({
   image
 }: DetailLayoutProps) {
   const router = useRouter();
+  const { animationsEnabled } = useAnimation();
 
   if (isLoading) {
     return <DetailSkeleton />;
@@ -68,7 +71,7 @@ export function DetailLayout({
   return (
     <div className="min-h-screen bg-background text-foreground lowercase">
       {/* Hero Section */}
-      <header className="relative border-b border-border/60 bg-gradient-to-b from-muted/30 via-background to-background overflow-hidden lowercase">
+      <header className="relative border-b border-border/60 bg-linear-to-b from-muted/30 via-background to-background overflow-hidden lowercase">
         {/* Subtle theme-aware accent ambient lighting */}
         <div
           className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent"
@@ -77,16 +80,16 @@ export function DetailLayout({
 
         <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={animationsEnabled ? { opacity: 0, y: 16 } : false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
           >
             {/* Standardized Back Navigation */}
             <Button
               variant="ghost"
               size="sm"
               onClick={() => router.back()}
-              className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] transition-all lowercase"
+              className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] lowercase"
               aria-label="back to previous view"
             >
               <ArrowLeft className="w-4 h-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5" aria-hidden="true" />
@@ -140,7 +143,7 @@ export function DetailLayout({
                         variant={action.variant || "outline"}
                         size="sm"
                         asChild
-                        className="h-9 px-3.5 rounded-lg border-border/70 hover:border-border text-xs sm:text-sm font-medium shadow-2xs active:scale-[0.96] transition-all"
+                        className="h-9 px-3.5 rounded-lg border-border/70 hover:border-border text-xs sm:text-sm font-medium shadow-2xs active:scale-[0.96]"
                       >
                         <a
                           href={action.href}
@@ -180,10 +183,10 @@ export function DetailLayout({
       {/* Main Content Area */}
       <main className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={animationsEnabled ? { opacity: 0, y: 16 } : false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1, duration: 0.35, ease: "easeOut" }}
-          className="space-y-8"
+          transition={{ delay: animationsEnabled ? 0.06 : 0, duration: 0.25, ease: "easeOut" }}
+          className="flex flex-col gap-8"
         >
           {/* Optional Project Hero Image Banner */}
           {image && (
@@ -284,7 +287,7 @@ export const createProjectActions = (demo: string, github: string): ActionButton
     actions.push({
       label: "source code",
       href: github,
-      icon: <Github className="w-3.5 h-3.5" aria-hidden="true" />,
+      icon: <SiGithub className="size-3.5" aria-hidden="true" />,
       variant: "outline"
     });
   }

@@ -1,31 +1,45 @@
 'use client';
 
+import * as React from 'react';
 import { useTheme } from 'next-themes';
-import { Toaster as Sonner } from 'sonner';
+import { Toaster as Sonner, type ToasterProps } from 'sonner';
 
-type ToasterProps = React.ComponentProps<typeof Sonner>;
+const DARK_THEMES = new Set(['dark', 'dark-side', 'dracula', 'cyberpunk', 'forest', 'terminal']);
+const LIGHT_THEMES = new Set(['light', 'retro', 'sunset', 'pink']);
 
-const Toaster = ({ ...props }: ToasterProps) => {
+function Toaster({ ...props }: ToasterProps) {
   const { theme = 'system' } = useTheme();
+
+  const sonnerTheme: ToasterProps['theme'] = DARK_THEMES.has(theme)
+    ? 'dark'
+    : LIGHT_THEMES.has(theme)
+      ? 'light'
+      : 'system';
 
   return (
     <Sonner
-      theme={theme as ToasterProps['theme']}
-      className="toaster group"
+      theme={sonnerTheme}
+      className="toaster group lowercase"
+      position="bottom-right"
+      style={
+        {
+          '--normal-bg': 'hsl(var(--popover))',
+          '--normal-text': 'hsl(var(--popover-foreground))',
+          '--normal-border': 'hsl(var(--border))',
+        } as React.CSSProperties
+      }
       toastOptions={{
         classNames: {
           toast:
-            'group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg',
-          description: 'group-[.toast]:text-muted-foreground',
-          actionButton:
-            'group-[.toast]:bg-primary group-[.toast]:text-primary-foreground',
-          cancelButton:
-            'group-[.toast]:bg-muted group-[.toast]:text-muted-foreground',
+            'group toast rounded-xl border border-border/80 bg-popover/95 backdrop-blur-md text-popover-foreground shadow-lg lowercase',
+          description: 'text-muted-foreground lowercase',
+          actionButton: 'bg-primary text-primary-foreground lowercase',
+          cancelButton: 'bg-muted text-muted-foreground lowercase',
         },
       }}
       {...props}
     />
   );
-};
+}
 
 export { Toaster };

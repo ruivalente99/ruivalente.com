@@ -182,7 +182,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
       toggleLanguage: "switch language to portuguese",
     },
     footer: {
-      builtWith: "engineered with next.js 15, react 19, and tailwind css",
+      builtWith: "engineered with next.js 16, react 19, and tailwind css",
       rights: "all rights reserved",
     },
     common: {
@@ -277,7 +277,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
       toggleLanguage: "mudar idioma para inglês",
     },
     footer: {
-      builtWith: "desenvolvido com next.js 15, react 19 e tailwind css",
+      builtWith: "desenvolvido com next.js 16, react 19 e tailwind css",
       rights: "todos os direitos reservados",
     },
     common: {

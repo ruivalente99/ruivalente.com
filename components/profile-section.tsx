@@ -2,13 +2,12 @@
 
 import { motion } from "framer-motion";
 import { Mail, FileText } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 import { useData } from "@/lib/hooks/useData";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getSocialIcon } from "@/lib/utils";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useHydrated } from "@/lib/hooks/useHydrated";
 import { GitHubCommitGraph } from "./github-commit-graph";
 import Image from "next/image";
 import { useI18n } from "@/lib/i18n/context";
@@ -52,7 +51,8 @@ function ProfileSkeleton() {
 export function ProfileSection() {
   const { theme } = useTheme();
   const { locale, t } = useI18n();
-  const isDarkSide = theme === 'dark-side';
+  const mounted = useHydrated();
+  const isDarkSide = mounted && theme === "dark-side";
   
   // Use different API endpoints based on theme
   const profileEndpoint = isDarkSide ? '/api/dark-side/profile' : '/api/profile';
@@ -133,31 +133,31 @@ export function ProfileSection() {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`h-8 w-8 rounded-lg flex items-center justify-center bg-muted/30 hover:bg-muted/70 border border-border/50 text-muted-foreground hover:text-foreground transition-all duration-150 active:scale-[0.96] shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isDarkSide ? 'force-glow' : ''}`}
+                    className={`size-8 rounded-lg flex items-center justify-center bg-muted/30 hover:bg-muted/70 border border-border/50 text-muted-foreground hover:text-foreground transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.96] shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring ${isDarkSide ? 'force-glow' : ''}`}
                     aria-label={`visit ${link.icon.toLowerCase()} profile (opens in new tab)`}
                   >
-                    <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Icon className="size-3.5" aria-hidden="true" />
                     <span className="sr-only">{link.icon.toLowerCase()}</span>
                   </a>
                 );
               })}
               <a
                 href={`mailto:${profile.email}`}
-                className={`h-8 w-8 rounded-lg flex items-center justify-center bg-muted/30 hover:bg-muted/70 border border-border/50 text-muted-foreground hover:text-foreground transition-all duration-150 active:scale-[0.96] shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isDarkSide ? 'force-glow' : ''}`}
+                className={`size-8 rounded-lg flex items-center justify-center bg-muted/30 hover:bg-muted/70 border border-border/50 text-muted-foreground hover:text-foreground transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.96] shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring ${isDarkSide ? 'force-glow' : ''}`}
                 aria-label={`send email to ${profile.email}`}
               >
-                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                <Mail className="size-3.5" aria-hidden="true" />
                 <span className="sr-only">email</span>
               </a>
               <button
                 type="button"
                 onClick={handleResumeDownload}
-                className={`h-8 px-3 rounded-lg bg-foreground/5 hover:bg-foreground/10 border border-border/60 text-xs font-medium flex items-center gap-1.5 text-foreground transition-all duration-150 active:scale-[0.96] shadow-2xs cursor-pointer hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lowercase ${isDarkSide ? 'force-glow' : ''}`}
-                aria-label="download resume as pdf (opens in new tab)"
+                className={`h-8 px-3 rounded-lg bg-foreground/5 hover:bg-foreground/10 border border-border/60 text-xs font-medium flex items-center gap-1.5 text-foreground transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.96] shadow-2xs cursor-pointer hover:border-foreground/20 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring lowercase ${isDarkSide ? 'force-glow' : ''}`}
               >
-                <FileText className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
+                <FileText className="size-3.5 opacity-70" aria-hidden="true" />
                 <span className="hidden sm:inline">{locale === 'pt' ? 'descarregar currículo' : 'download boring resume'}</span>
                 <span className="sm:hidden">{locale === 'pt' ? 'currículo' : 'resume'}</span>
+                <span className="sr-only"> (pdf, opens in new tab)</span>
               </button>
             </div>
           </nav>

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Layers, Sparkles, LucideIcon, LayoutGrid, Type } from "lucide-react";
+import { ArrowLeft, Layers, Sparkles, type LucideIcon, LayoutGrid, Type } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useData } from "@/lib/hooks/useData";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -10,6 +10,38 @@ import { useRouter } from "next/navigation";
 import { SiStackblitz as DefaultIcon } from "react-icons/si";
 import { useIconMap } from "@/lib/hooks/useIconMap";
 import { cn } from "@/lib/utils";
+
+type StackPageMode = "cards" | "tags";
+const PAGE_MODE_KEY = "ruivalente_stack_page_mode";
+const PAGE_MODE_EVENT = "ruivalente:stack-page-mode";
+
+function subscribePageMode(callback: () => void): () => void {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === PAGE_MODE_KEY) callback();
+  };
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(PAGE_MODE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(PAGE_MODE_EVENT, callback);
+  };
+}
+
+function getPageModeSnapshot(): StackPageMode {
+  try {
+    const saved = localStorage.getItem(PAGE_MODE_KEY);
+    if (saved === "cards" || saved === "tags") {
+      return saved;
+    }
+  } catch {
+    // Ignore localStorage errors
+  }
+  return "cards";
+}
+
+function getPageModeServerSnapshot(): StackPageMode {
+  return "cards";
+}
 
 interface TechItem {
   name: string;
@@ -27,23 +59,16 @@ interface TechCategory {
 export default function StackPage() {
   const router = useRouter();
   const iconMap = useIconMap();
-  const [viewMode, setViewMode] = useState<'cards' | 'tags'>('cards');
+  const viewMode = useSyncExternalStore(
+    subscribePageMode,
+    getPageModeSnapshot,
+    getPageModeServerSnapshot
+  );
 
-  useEffect(() => {
+  const handleModeChange = (mode: StackPageMode) => {
     try {
-      const saved = localStorage.getItem('ruivalente_stack_page_mode');
-      if (saved === 'cards' || saved === 'tags') {
-        setViewMode(saved);
-      }
-    } catch {
-      // Ignore localStorage errors
-    }
-  }, []);
-
-  const handleModeChange = (mode: 'cards' | 'tags') => {
-    setViewMode(mode);
-    try {
-      localStorage.setItem('ruivalente_stack_page_mode', mode);
+      localStorage.setItem(PAGE_MODE_KEY, mode);
+      window.dispatchEvent(new Event(PAGE_MODE_EVENT));
     } catch {
       // Ignore localStorage errors
     }
@@ -58,7 +83,7 @@ export default function StackPage() {
   return (
     <div className="min-h-screen bg-background text-foreground lowercase">
       {/* Harmonized Hero Section */}
-      <header className="relative border-b border-border/60 bg-gradient-to-b from-muted/30 via-background to-background overflow-hidden">
+      <header className="relative border-b border-border/60 bg-linear-to-b from-muted/30 via-background to-background overflow-hidden">
         {/* Subtle theme-aware accent ambient lighting */}
         <div
           className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent"
@@ -186,9 +211,9 @@ export default function StackPage() {
                         <article
                           key={tech.name}
                           className={cn(
-                            "group relative p-5 rounded-xl transition-all duration-200 flex flex-col justify-between",
+                            "group relative p-5 rounded-xl transition-[border-color,background-color] duration-200 ease-out flex flex-col justify-between",
                             isAi
-                              ? "border-2 border-primary/40 bg-gradient-to-br from-primary/5 via-card to-card shadow-2xs hover:border-primary/60"
+                              ? "border-2 border-primary/40 bg-linear-to-br from-primary/5 via-card to-card shadow-2xs hover:border-primary/60"
                               : "border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 shadow-2xs"
                           )}
                         >

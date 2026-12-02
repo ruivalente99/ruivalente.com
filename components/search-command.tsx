@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   FileText,
-  Github,
   Search,
   GraduationCap,
   Briefcase,
@@ -19,11 +18,11 @@ import {
   Terminal,
   Sparkles,
   Wand2,
-  ExternalLink,
   Languages,
   Blocks,
-  Palette,
 } from "lucide-react";
+import { SiGithub } from "react-icons/si";
+import { toast } from "sonner";
 import { Kbd } from "@ruivalente99/bibliotheca/ui";
 import {
   CommandDialog,
@@ -36,7 +35,6 @@ import {
 } from "@/components/ui/command";
 import { DialogTitle } from "@/components/ui/dialog";
 import { useData } from "@/lib/hooks/useData";
-import { useToast } from "@/components/ui/use-toast";
 import { getIcon } from "@/lib/hooks/useIconMap";
 import { useI18n } from "@/lib/i18n/context";
 import { useAnimation } from "@/lib/animation/context";
@@ -77,7 +75,6 @@ export function SearchCommand() {
   const { locale, toggleLocale, t } = useI18n();
   const { animationsEnabled, toggleAnimations } = useAnimation();
   const { openTerminal } = useTerminalWindow();
-  const { toast } = useToast();
   const { data: searchData } = useData<SearchableData>("/api/search");
   const { data: themesData, isLoading: themesLoading } = useData<{ themes: Theme[] }>("/api/themes");
 
@@ -102,16 +99,13 @@ export function SearchCommand() {
     try {
       const url = typeof window !== "undefined" ? window.location.origin : "https://ruivalente.com";
       await navigator.clipboard.writeText(url);
-      toast({
-        title: "link copied",
+      toast.success("link copied", {
         description: "portfolio url copied to clipboard.",
         duration: 3000,
       });
     } catch {
-      toast({
-        title: "copy failed",
+      toast.error("copy failed", {
         description: "could not copy link to clipboard.",
-        variant: "destructive",
         duration: 3000,
       });
     }
@@ -121,26 +115,15 @@ export function SearchCommand() {
   const handleThemeChange = (value: string) => {
     setTheme(value);
     if (value === "terminal") {
-      toast({
-        title: "easter egg found",
-        description: (
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-green-500" />
-            <span>welcome to terminal mode. type &apos;help&apos; in the command bar for available commands.</span>
-          </div>
-        ),
+      toast("easter egg found", {
+        description:
+          "welcome to terminal mode. type 'help' in the command bar for available commands.",
         duration: 5000,
       });
     }
     if (value === "dark-side") {
-      toast({
-        title: "easter egg found",
-        description: (
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-red-500" />
-            <span>welcome to the dark side. may the force be with you.</span>
-          </div>
-        ),
+      toast("easter egg found", {
+        description: "welcome to the dark side. may the force be with you.",
         duration: 5000,
       });
     }
@@ -201,8 +184,7 @@ export function SearchCommand() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="relative h-8 w-full justify-start text-xs text-muted-foreground sm:pr-12 md:w-44 lg:w-60 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-border/80 transition-all duration-150 flex items-center px-2.5 gap-2 cursor-pointer active:scale-[0.98] shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lowercase"
-        aria-label={t.header.search.toLowerCase()}
+        className="relative h-8 w-full justify-start text-xs text-muted-foreground sm:pr-12 md:w-44 lg:w-60 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-border/80 transition-[color,background-color,border-color,transform] duration-150 ease-out flex items-center px-2.5 gap-2 cursor-pointer active:scale-[0.98] shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring lowercase"
       >
         <Search className="h-3.5 w-3.5 opacity-60 shrink-0" aria-hidden="true" />
         <span className="font-normal truncate">
@@ -363,7 +345,7 @@ export function SearchCommand() {
                   setOpen(false);
                 }}
               >
-                <Github className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                <SiGithub className="mr-2 size-4 text-muted-foreground" aria-hidden="true" />
                 <div className="flex-1">
                   <span>view github profile</span>
                   <p className="text-xs text-foreground/75 dark:text-muted-foreground">github.com/ruivalente99</p>

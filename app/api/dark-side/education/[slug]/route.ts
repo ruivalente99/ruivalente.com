@@ -17,7 +17,7 @@ export async function GET(
     }
 
     return NextResponse.json(education);
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to fetch education' },
       { status: 500 }

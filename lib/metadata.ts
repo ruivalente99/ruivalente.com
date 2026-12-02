@@ -66,8 +66,19 @@ export function generatePageMetadata({
   };
 }
 
+interface StructuredProject {
+  title: string;
+  description: string;
+  demo?: string;
+  github?: string;
+}
+
+interface StructuredDataInput {
+  projects?: StructuredProject[];
+}
+
 // Structured Data for different page types
-export function generateStructuredData(pageType: string, pageData?: any) {
+export function generateStructuredData(pageType: string, pageData?: StructuredDataInput) {
   const basePersonData = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -105,7 +116,7 @@ export function generateStructuredData(pageType: string, pageData?: any) {
           "@type": "ItemList",
           "name": "Software Engineering Projects",
           "description": "Collection of projects by Rui Valente showcasing React, TypeScript, and modern web development",
-          "itemListElement": pageData?.projects?.map((project: any, index: number) => ({
+          "itemListElement": pageData?.projects?.map((project, index) => ({
             "@type": "SoftwareApplication",
             "position": index + 1,
             "name": project.title,

@@ -15,7 +15,6 @@ import {
   VFile,
   HOME,
   getNode,
-  resolvePath,
   displayPath,
   completePath,
   file as makeFile,
@@ -55,8 +54,21 @@ export function Terminal({ initialFs }: { initialFs: VDir }) {
   const [user, _setUser] = useState("guest");
   const userRef = useRef("guest");
 
-  const [themeName, _setThemeName] = useState(DEFAULT_THEME);
-  const themeRef = useRef(DEFAULT_THEME);
+  const [themeName, _setThemeName] = useState<string>(() => {
+    if (typeof window === "undefined") return DEFAULT_THEME;
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      const unlocked = JSON.parse(localStorage.getItem(UNLOCKED_KEY) || "[]");
+      if (
+        saved &&
+        TERM_THEMES.some((t) => t.name === saved && (!t.hidden || (Array.isArray(unlocked) && unlocked.includes(saved))))
+      ) {
+        return saved;
+      }
+    } catch {}
+    return DEFAULT_THEME;
+  });
+  const themeRef = useRef(themeName);
   const unlockedRef = useRef<string[]>([]);
   const [, setUnlockedVersion] = useState(0);
 
@@ -73,7 +85,7 @@ export function Terminal({ initialFs }: { initialFs: VDir }) {
   const interactiveRef = useRef<InteractiveHandler | null>(null);
   const [interactivePrompt, setInteractivePrompt] = useState<string | null>(null);
   const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
-  const bootTime = useRef(Date.now());
+  const bootTimeRef = useRef(0);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -125,14 +137,11 @@ export function Terminal({ initialFs }: { initialFs: VDir }) {
   useEffect(() => {
     if (booted.current) return;
     booted.current = true;
+    bootTimeRef.current = Date.now();
 
     try {
-      const saved = localStorage.getItem(THEME_KEY);
       const unlocked = JSON.parse(localStorage.getItem(UNLOCKED_KEY) || "[]");
       if (Array.isArray(unlocked)) unlockedRef.current = unlocked;
-      if (saved && TERM_THEMES.some((t) => t.name === saved && (!t.hidden || unlocked.includes(saved)))) {
-        setThemeName(saved);
-      }
       const hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
       if (Array.isArray(hist)) historyRef.current = hist.slice(-100);
     } catch {}
@@ -231,10 +240,11 @@ export function Terminal({ initialFs }: { initialFs: VDir }) {
       openUrl: (url: string) => window.open(url, "_blank", "noopener,noreferrer"),
       schedule,
       getHistory: () => historyRef.current,
-      bootTime: bootTime.current,
+      get bootTime() {
+        return bootTimeRef.current;
+      },
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [clear, print, printLines, println, router, setCwd, setThemeName, setUser]);
 
   // ---------- prompt ----------
   const promptNode = (u: string, path: string) => (

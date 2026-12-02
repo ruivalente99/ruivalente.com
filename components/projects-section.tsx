@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Github, Globe } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Globe } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useData } from "@/lib/hooks/useData";
@@ -10,7 +11,6 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
-import { cn } from "@/lib/utils";
 
 interface Project {
   id: string;
@@ -109,9 +109,9 @@ export function ProjectsSection() {
           return (
             <article
               key={project.id}
-              className="group relative overflow-hidden rounded-xl bg-muted/25 hover:bg-muted/55 border border-border/40 transition-all duration-200 active:scale-[0.99] shadow-2xs flex flex-col justify-between h-full"
+              className="group relative overflow-hidden rounded-xl bg-muted/25 hover:bg-muted/55 border border-border/40 transition-[background-color,border-color,transform] duration-200 ease-out active:scale-[0.99] shadow-2xs flex flex-col justify-between h-full"
             >
-              <div className="aspect-[16/9] w-full overflow-hidden relative rounded-t-xl bg-muted/40 shrink-0">
+              <div className="aspect-video w-full overflow-hidden relative rounded-t-xl bg-muted/40 shrink-0">
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -157,25 +157,25 @@ export function ProjectsSection() {
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="h-6 px-2 rounded-lg bg-background/80 hover:bg-background border border-border/50 text-[11px] font-medium flex items-center gap-1 text-foreground/80 hover:text-foreground transition-all duration-150 active:scale-[0.94] shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      aria-label={`View live demo of ${project.title} (opens in new tab)`}
+                      className="h-6 px-2 rounded-lg bg-background/80 hover:bg-background border border-border/50 text-[11px] font-medium flex items-center gap-1 text-foreground/80 hover:text-foreground transition-[color,background-color,transform] duration-150 ease-out active:scale-[0.96] shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <Globe className="w-3 h-3 opacity-70" aria-hidden="true" />
+                      <Globe className="size-3 opacity-70" aria-hidden="true" />
                       <span>{t.bento.projects.demo}</span>
+                      <span className="sr-only"> for {project.title.toLowerCase()} (opens in new tab)</span>
                     </a>
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="h-6 px-2 rounded-lg bg-background/80 hover:bg-background border border-border/50 text-[11px] font-medium flex items-center gap-1 text-foreground/80 hover:text-foreground transition-all duration-150 active:scale-[0.94] shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      aria-label={`View source code for ${project.title} on GitHub (opens in new tab)`}
+                      className="h-6 px-2 rounded-lg bg-background/80 hover:bg-background border border-border/50 text-[11px] font-medium flex items-center gap-1 text-foreground/80 hover:text-foreground transition-[color,background-color,transform] duration-150 ease-out active:scale-[0.96] shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <Github className="w-3 h-3 opacity-70" aria-hidden="true" />
+                      <SiGithub className="size-3 opacity-70" aria-hidden="true" />
                       <span>{t.bento.projects.source}</span>
+                      <span className="sr-only"> for {project.title.toLowerCase()} (opens in new tab)</span>
                     </a>
                   </div>
                   <ArrowRight
-                    className="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-foreground pointer-events-none"
+                    className="size-3.5 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition-[opacity,transform] duration-150 ease-out text-foreground pointer-events-none"
                     aria-hidden="true"
                   />
                 </div>

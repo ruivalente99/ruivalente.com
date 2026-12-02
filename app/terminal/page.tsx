@@ -4,9 +4,10 @@ import { projects, experiences, education } from "@/lib/data";
 import { buildFileSystem } from "@/lib/terminal/build-fs";
 import { Terminal } from "@/components/terminal/terminal";
 
-function readContent(contentPath: string): string {
+function readContent(subdir: "projects" | "experience" | "education", contentPath: string): string {
   try {
-    return fs.readFileSync(path.join(process.cwd(), contentPath), "utf8");
+    const filename = path.basename(contentPath);
+    return fs.readFileSync(path.join(process.cwd(), "content", subdir, filename), "utf8");
   } catch {
     return "";
   }
@@ -14,9 +15,15 @@ function readContent(contentPath: string): string {
 
 export default function TerminalPage() {
   const contentMap: Record<string, string> = {};
-  [...projects, ...experiences, ...education].forEach((item: any) => {
-    if (item.contentPath) contentMap[item.contentPath] = readContent(item.contentPath);
-  });
+  for (const item of projects) {
+    if (item.contentPath) contentMap[item.contentPath] = readContent("projects", item.contentPath);
+  }
+  for (const item of experiences) {
+    if (item.contentPath) contentMap[item.contentPath] = readContent("experience", item.contentPath);
+  }
+  for (const item of education) {
+    if (item.contentPath) contentMap[item.contentPath] = readContent("education", item.contentPath);
+  }
 
   const root = buildFileSystem(contentMap);
 

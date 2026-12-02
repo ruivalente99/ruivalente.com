@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Globe, Github, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Globe, ArrowRight } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
@@ -90,7 +91,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                     </Button>
                     <Button variant="ghost" size="sm" asChild>
                       <a href={project.github} target="_blank" rel="noopener noreferrer">
-                        <Github className="w-3 h-3 mr-1" /> github
+                        <SiGithub className="size-3 mr-1" /> github
                       </a>
                     </Button>
                   </div>

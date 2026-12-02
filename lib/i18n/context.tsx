@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 import { Locale, TranslationDictionary, translations } from "./translations";
 
 interface I18nContextType {
@@ -13,40 +13,63 @@ interface I18nContextType {
 const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
 const STORAGE_KEY = "ruivalente_locale";
+const LOCALE_CHANGE_EVENT = "ruivalente:locale-change";
+
+function subscribeLocale(callback: () => void): () => void {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY) callback();
+  };
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(LOCALE_CHANGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(LOCALE_CHANGE_EVENT, callback);
+  };
+}
+
+function getLocaleSnapshot(): Locale {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === "en" || stored === "pt") {
+      return stored;
+    }
+    if (typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("pt")) {
+      return "pt";
+    }
+  } catch {
+    // Ignore localStorage access failures
+  }
+  return "en";
+}
+
+function getLocaleServerSnapshot(): Locale {
+  return "en";
+}
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
-  const [mounted, setMounted] = useState(false);
+  const locale = useSyncExternalStore(
+    subscribeLocale,
+    getLocaleSnapshot,
+    getLocaleServerSnapshot
+  );
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY) as Locale | null;
-      if (stored === "en" || stored === "pt") {
-        setLocaleState(stored);
-        document.documentElement.lang = stored;
-      } else if (typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("pt")) {
-        setLocaleState("pt");
-        document.documentElement.lang = "pt";
-      }
-    } catch {
-      // Ignore localStorage access failures
-    }
-    setMounted(true);
-  }, []);
+    document.documentElement.lang = locale;
+  }, [locale]);
 
-  const setLocale = (newLocale: Locale) => {
-    setLocaleState(newLocale);
+  const setLocale = useCallback((newLocale: Locale) => {
     try {
       localStorage.setItem(STORAGE_KEY, newLocale);
       document.documentElement.lang = newLocale;
+      window.dispatchEvent(new Event(LOCALE_CHANGE_EVENT));
     } catch {
       // Ignore localStorage write failures
     }
-  };
+  }, []);
 
-  const toggleLocale = () => {
+  const toggleLocale = useCallback(() => {
     setLocale(locale === "en" ? "pt" : "en");
-  };
+  }, [locale, setLocale]);
 
   const currentTranslations = translations[locale] || translations.en;
 

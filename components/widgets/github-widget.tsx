@@ -3,8 +3,10 @@
 import React from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Github, GitCommit, GitFork, ArrowRight, BookOpen, ExternalLink, Users } from "lucide-react";
+import { GitCommit, GitFork, ArrowRight, BookOpen, ExternalLink, Users } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import { useTheme } from "next-themes";
+import { useHydrated } from "@/lib/hooks/useHydrated";
 import { cn } from "@/lib/utils";
 
 interface GitHubWidgetProps {
@@ -13,7 +15,8 @@ interface GitHubWidgetProps {
 
 export function GitHubWidget({ username = "ruivalente99" }: GitHubWidgetProps) {
   const { theme } = useTheme();
-  const isDarkSide = theme === "dark-side";
+  const mounted = useHydrated();
+  const isDarkSide = mounted && theme === "dark-side";
 
   // Activity density visualization (sample recent commit heat levels 0..4)
   const activityWeeks = [
@@ -59,7 +62,7 @@ export function GitHubWidget({ username = "ruivalente99" }: GitHubWidgetProps) {
       {/* Header */}
       <header className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <Github className="w-3.5 h-3.5 text-foreground/80" aria-hidden="true" />
+          <SiGithub className="size-3.5 text-foreground/80" aria-hidden="true" />
           <h2 id="github-widget-heading" className="text-xs font-semibold lowercase tracking-wider text-muted-foreground">
             github activity
           </h2>
@@ -74,9 +77,9 @@ export function GitHubWidget({ username = "ruivalente99" }: GitHubWidgetProps) {
             href={`https://github.com/${username}`}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="visit github profile (opens in new tab)"
           >
             <span>view profile</span>
+            <span className="sr-only"> on github (opens in new tab)</span>
             <ArrowRight className="w-3 h-3 ml-1" aria-hidden="true" />
           </a>
         </Button>
@@ -115,8 +118,7 @@ export function GitHubWidget({ username = "ruivalente99" }: GitHubWidgetProps) {
           href="https://github.com/ruivalente99/bibliotheca"
           target="_blank"
           rel="noopener noreferrer"
-          className="block p-2.5 rounded-xl bg-muted/25 hover:bg-muted/60 border border-border/40 transition-all duration-150 group shadow-2xs active:scale-[0.98]"
-          aria-label="view bibliotheca repository on github (opens in new tab)"
+          className="block p-2.5 rounded-xl bg-muted/25 hover:bg-muted/60 border border-border/40 transition-[background-color,border-color,transform] duration-150 ease-out group shadow-2xs active:scale-[0.98] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         >
           <div className="flex items-center justify-between mb-1">
             <div className="flex items-center gap-1.5 min-w-0">
@@ -141,7 +143,7 @@ export function GitHubWidget({ username = "ruivalente99" }: GitHubWidgetProps) {
               <span className="text-muted-foreground/50">•</span>
               <span>react 19</span>
             </div>
-            <ExternalLink className="w-2.5 h-2.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
+            <ExternalLink className="size-2.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-[opacity,transform] duration-150 ease-out" aria-hidden="true" />
           </div>
         </a>
       </div>

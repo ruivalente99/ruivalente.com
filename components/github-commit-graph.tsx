@@ -28,12 +28,14 @@ export function GitHubCommitGraph({ username, className = "", opacity = 0.15 }: 
         const response = await fetch(`https://github-contributions-api.jogruber.de/v4/${username}`);
         const data = await response.json();
         
-        if (data.contributions) {
-          const contributions: GitHubCommitData[] = data.contributions.map((contrib: any) => ({
-            date: contrib.date,
-            count: contrib.count,
-            level: contrib.level
-          }));
+        if (Array.isArray(data.contributions)) {
+          const contributions: GitHubCommitData[] = (data.contributions as GitHubCommitData[]).map(
+            (contrib) => ({
+              date: contrib.date,
+              count: contrib.count,
+              level: contrib.level,
+            })
+          );
           setCommitData(contributions);
         }
       } catch (error) {
@@ -128,10 +130,10 @@ export function GitHubCommitGraph({ username, className = "", opacity = 0.15 }: 
             maxHeight: '120px'
           }}
         >
-          {gridItems.slice(0, 53 * 7).map((item, index) => (
+          {gridItems.slice(0, 53 * 7).map((item) => (
             <div
               key={`${item.week}-${item.day}`}
-              className="w-1 h-1 md:w-2 md:h-2 rounded-sm transition-all duration-300"
+              className="size-1 md:size-2 rounded-sm transition-colors duration-300"
               style={{
                 backgroundColor: getSquareColor(item.level),
                 gridColumn: item.week + 1,

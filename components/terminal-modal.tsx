@@ -9,7 +9,7 @@ interface TerminalModalProps {
 }
 
 export function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
-  const { openTerminal, closeTerminal, isOpen: windowIsOpen } = useTerminalWindow();
+  const { openTerminal, isOpen: windowIsOpen } = useTerminalWindow();
 
   useEffect(() => {
     if (isOpen) {

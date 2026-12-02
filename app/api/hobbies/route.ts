@@ -4,7 +4,7 @@ import hobbiesData from '@/lib/data/hobbies.json';
 export async function GET() {
   try {
     return NextResponse.json(hobbiesData.hobbies);
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to fetch hobbies' },
       { status: 500 }

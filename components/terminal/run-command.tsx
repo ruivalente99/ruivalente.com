@@ -7,7 +7,6 @@ import {
   resolvePath,
   displayPath,
   VFile,
-  VDir,
 } from "@/lib/terminal/filesystem";
 import { TERM_THEMES } from "@/lib/terminal/themes";
 import {
@@ -371,7 +370,7 @@ export function execute(raw: string, t: TermAPI): void {
             <span className="t-dim">email     </span>
             <ExtLink href={`mailto:${profile.email}`}>{profile.email}</ExtLink>
           </div>
-          {social.map((s: any) => (
+          {social.map((s) => (
             <div key={s.url}>
               <span className="t-dim">{s.icon.toLowerCase().padEnd(10)}</span>
               <ExtLink href={s.url}>{s.url}</ExtLink>
@@ -382,7 +381,7 @@ export function execute(raw: string, t: TermAPI): void {
       return;
 
     case "social":
-      social.forEach((s: any) =>
+      social.forEach((s) =>
         t.print(
           <div>
             <span className="t-dim">{s.icon.toLowerCase().padEnd(10)}</span>

@@ -4,7 +4,7 @@ import stackData from '@/lib/data/dark-side/stack.json';
 export async function GET() {
   try {
     return NextResponse.json(stackData.stack);
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to fetch tech stack' },
       { status: 500 }

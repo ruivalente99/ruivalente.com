@@ -14,6 +14,7 @@ interface Project {
   demo: string;
   github: string;
   contentPath: string;
+  skills?: string[];
   technologies?: string[];
 }
 
@@ -84,8 +85,12 @@ export function ProjectContent({ slug }: { slug: string }) {
     ).slice(0, 6);
   };
 
-  const technologies = project?.technologies || 
-    extractTechnologiesFromDescription(project?.description || '');
+  const technologies =
+    project?.skills?.length
+      ? project.skills
+      : project?.technologies?.length
+        ? project.technologies
+        : extractTechnologiesFromDescription(project?.description || '');
 
   return (
     <DetailLayout

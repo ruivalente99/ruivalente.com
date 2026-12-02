@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Briefcase, ExternalLink, ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -49,11 +48,11 @@ export function ExperienceSection() {
           <span className="lowercase">{t.bento.experience.viewAll.toLowerCase()}</span> <ArrowRight className="w-3 h-3 ml-1" aria-hidden="true" />
         </Button>
       </header>
-      <div className="space-y-2.5 my-auto">
+      <div className="flex flex-col gap-2.5 my-auto">
         {experiences.slice(0, 2).map((exp) => (
           <div
             key={exp.id}
-            className="p-3 rounded-xl bg-muted/25 hover:bg-muted/60 border border-border/40 transition-all duration-150 active:scale-[0.98] group shadow-2xs relative"
+            className="p-3 rounded-xl bg-muted/25 hover:bg-muted/60 border border-border/40 transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.98] group shadow-2xs relative"
           >
             <div className="flex items-center justify-between mb-1.5">
               <h3 className="text-xs font-semibold tracking-tight text-foreground lowercase">
@@ -77,7 +76,7 @@ export function ExperienceSection() {
                 className="text-muted-foreground hover:text-foreground p-0.5 relative z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                 aria-label={`visit ${exp.company.toLowerCase()} website (opens in new tab)`}
               >
-                <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+                <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[opacity,transform] duration-150 ease-out" aria-hidden="true" />
               </a>
             </div>
           </div>

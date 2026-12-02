@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowLeft, Github, Globe, ArrowRight } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { ArrowLeft, Globe, ArrowRight } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { useData } from "@/lib/hooks/useData";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -10,9 +10,19 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
+interface ProjectItem {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  demo?: string;
+  github?: string;
+  skills?: string[];
+}
+
 export default function ProjectsPage() {
   const router = useRouter();
-  const { data: projects, isLoading } = useData<any[]>('/api/projects');
+  const { data: projects, isLoading } = useData<ProjectItem[]>('/api/projects');
 
   if (isLoading) {
     return <ProjectsSkeleton />;
@@ -62,7 +72,7 @@ export default function ProjectsPage() {
 
       <div className="min-h-screen bg-background text-foreground lowercase">
         {/* Harmonized Hero Section */}
-        <header className="relative border-b border-border/60 bg-gradient-to-b from-muted/30 via-background to-background overflow-hidden">
+        <header className="relative border-b border-border/60 bg-linear-to-b from-muted/30 via-background to-background overflow-hidden">
           <div
             className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent"
             aria-hidden="true"
@@ -115,7 +125,7 @@ export default function ProjectsPage() {
                   animate={{ opacity: 1, y: 0 }}
                   whileHover={{ scale: 1.01 }}
                   transition={{ duration: 0.2 }}
-                  className="group rounded-2xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 overflow-hidden flex flex-col justify-between shadow-2xs transition-all duration-200"
+                  className="group rounded-2xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 overflow-hidden flex flex-col justify-between shadow-2xs transition-[border-color,background-color] duration-200 ease-out"
                 >
                   <div>
                     <div className="aspect-video relative overflow-hidden bg-muted/30">
@@ -189,7 +199,7 @@ export default function ProjectsPage() {
                             rel="noopener noreferrer"
                             className="flex items-center gap-1.5"
                           >
-                            <Github className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
+                            <SiGithub className="size-3.5 opacity-70" aria-hidden="true" />
                             <span>source</span>
                           </a>
                         </Button>

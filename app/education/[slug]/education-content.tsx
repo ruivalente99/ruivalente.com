@@ -68,25 +68,5 @@ export function EducationContent({ slug }: { slug: string }) {
       isLoading={isLoading}
       type="education"
     />
-  );}
-
-// Helper function to extract subjects from degree title
-function extractSubjectsFromDegree(degree: string): string[] {
-  const subjects = [];
-  
-  if (degree.toLowerCase().includes('informatics') || degree.toLowerCase().includes('computer')) {
-    subjects.push('computer science', 'software engineering', 'programming');
-  }
-  
-  if (degree.toLowerCase().includes('engineering')) {
-    subjects.push('engineering', 'mathematics', 'problem solving');
-  }
-  
-  if (degree.toLowerCase().includes('master')) {
-    subjects.push('research', 'advanced studies');
-  } else if (degree.toLowerCase().includes('bachelor')) {
-    subjects.push('fundamentals', 'core concepts');
-  }
-  
-  return subjects.slice(0, 4);
+  );
 }

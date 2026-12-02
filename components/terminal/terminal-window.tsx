@@ -9,12 +9,12 @@ import {
   Maximize2,
   Minimize2,
   Palette,
-  ExternalLink,
 } from "lucide-react";
 import { useTerminalWindow } from "./terminal-window-context";
 import { TerminalTabSession } from "./terminal-tab-session";
 import { buildFileSystem } from "@/lib/terminal/build-fs";
 import { TERM_THEMES, DEFAULT_THEME, getTheme } from "@/lib/terminal/themes";
+import { useHydrated } from "@/lib/hooks/useHydrated";
 import { cn } from "@/lib/utils";
 import "@/styles/terminal.css";
 
@@ -63,23 +63,17 @@ export function TerminalWindow() {
   });
 
   // Floating Window Geometry (centered initially)
-  const [floatingRect, setFloatingRect] = useState<WindowRect>({
-    x: 80,
-    y: 70,
-    width: 760,
-    height: 480,
+  const [floatingRect, setFloatingRect] = useState<WindowRect>(() => {
+    if (typeof window !== "undefined") {
+      const w = Math.min(780, window.innerWidth - 32);
+      const h = Math.min(500, window.innerHeight - 90);
+      const x = Math.max(16, (window.innerWidth - w) / 2);
+      const y = Math.max(48, (window.innerHeight - h) / 2);
+      return { x, y, width: w, height: h };
+    }
+    return { x: 80, y: 70, width: 760, height: 480 };
   });
-  const [mounted, setMounted] = useState(false);
-
-  // Initialize centered dimensions once mounted on client
-  useEffect(() => {
-    setMounted(true);
-    const w = Math.min(780, window.innerWidth - 32);
-    const h = Math.min(500, window.innerHeight - 90);
-    const x = Math.max(16, (window.innerWidth - w) / 2);
-    const y = Math.max(48, (window.innerHeight - h) / 2);
-    setFloatingRect({ x, y, width: w, height: h });
-  }, []);
+  const mounted = useHydrated();
 
   // Handle pending command on open
   useEffect(() => {
