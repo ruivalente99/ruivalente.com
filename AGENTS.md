@@ -6,7 +6,7 @@ This document serves as the technical guide for AI Agents, LLMs, and engineers o
 
 ## 1. System Identity & Core Tenets
 
-ruivalente.com is a high-performance personal engineering portfolio and interactive bento dashboard built with Next.js 15, React 19, TypeScript, Tailwind CSS, and Bun.
+ruivalente.com is a high-performance personal engineering portfolio and interactive bento dashboard built with Next.js 16, React 19, TypeScript 6, Tailwind CSS v4, and Bun.
 
 All modifications, additions, and refactors must strictly adhere to these tenets:
 - **Design Discipline**: Modern editorial minimalism with consistent lowercase visual styling across titles, labels, badges, and navigation items (`lowercase` class).

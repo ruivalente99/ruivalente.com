@@ -1,6 +1,6 @@
 # ruivalente.com
 
-> High-performance personal engineering portfolio and interactive bento dashboard built with Next.js 15, React 19, TypeScript, Tailwind CSS, and Bun.
+> High-performance personal engineering portfolio and interactive bento dashboard built with Next.js 16, React 19, TypeScript 6, Tailwind CSS v4, and Bun.
 
 Powered by shared design primitives and tokens from **`@ruivalente99/bibliotheca`**.
 

@@ -2,7 +2,7 @@
 
 ## 1. System Architecture & Boundaries
 
-ruivalente.com is built with Next.js 15, React 19, TypeScript, and Bun.
+ruivalente.com is built with Next.js 16, React 19, TypeScript 6, Tailwind CSS v4, and Bun.
 
 ### Architectural Blueprint
 
@@ -12,10 +12,14 @@ ruivalente.com
 │   ├── api/projects/          -> Project metadata endpoints
 │   ├── projects/[slug]/       -> Dynamic case study route
 │   └── page.tsx               -> Bento dashboard root
+├── proxy.ts                   -> Next.js 16 subdomain proxy routing
+├── next.config.ts             -> Typed Next.js 16 configuration
+├── eslint.config.mjs          -> ESLint 10 flat configuration
 ├── components/
 │   ├── bento-grid.tsx         -> Dashboard layout container
 │   ├── projects-section.tsx   -> Paginated project showcase
 │   ├── search-command.tsx     -> Cmd+K global command palette
+│   ├── ui/                    -> React 19 primitives & Sonner toasts
 │   └── terminal/              -> Interactive CLI emulator
 ├── content/projects/*.md      -> Markdown case studies
 ├── lib/
