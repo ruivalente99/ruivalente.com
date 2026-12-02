@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ExternalLink, Music, Tv } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useData } from "@/lib/hooks/useData";
@@ -37,31 +36,31 @@ export function HobbiesSection() {
           {t.bento.hobbies.title.toLowerCase()}
         </h2>
       </header>
-      <div className="space-y-2.5 my-auto">
+      <div className="flex flex-col gap-2.5 my-auto">
         <article>
           <a
             href={hobbies.playlist.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="block rounded-xl p-3 bg-muted/25 hover:bg-muted/60 border border-border/40 transition-all duration-150 group active:scale-[0.98] shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={`listen to ${hobbies.playlist.title.toLowerCase()} (opens in new tab)`}
+            className="block rounded-xl p-3 bg-muted/25 hover:bg-muted/60 border border-border/40 transition-[background-color,border-color,transform] duration-150 ease-out group active:scale-[0.98] shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center gap-2">
-                <Music className="w-3.5 h-3.5 text-foreground/80" aria-hidden="true" />
+                <Music className="size-3.5 text-foreground/80" aria-hidden="true" />
                 <h3 className="text-xs font-semibold tracking-tight text-foreground lowercase">{hobbies.playlist.title.toLowerCase()}</h3>
               </div>
               {/* Mini animated equalizer bars */}
-              <span className="flex items-end gap-[2px] h-3 w-3" aria-hidden="true">
-                <span className="w-[2px] bg-primary rounded-full animate-[pulse_1s_ease-in-out_infinite] h-full" />
-                <span className="w-[2px] bg-primary rounded-full animate-[pulse_1.4s_ease-in-out_infinite] h-2/3" />
-                <span className="w-[2px] bg-primary rounded-full animate-[pulse_0.8s_ease-in-out_infinite] h-4/5" />
+              <span className="flex items-end gap-[2px] size-3" aria-hidden="true">
+                <span className="w-[2px] bg-primary rounded-full animate-[pulse_1s_ease-in-out_infinite] motion-reduce:animate-none h-full" />
+                <span className="w-[2px] bg-primary rounded-full animate-[pulse_1.4s_ease-in-out_infinite] motion-reduce:animate-none h-2/3" />
+                <span className="w-[2px] bg-primary rounded-full animate-[pulse_0.8s_ease-in-out_infinite] motion-reduce:animate-none h-4/5" />
               </span>
             </div>
             <div className="flex items-center justify-between text-xs text-muted-foreground group-hover:text-foreground transition-colors">
               <span className="text-[11px] truncate lowercase">{hobbies.playlist.description.toLowerCase()}</span>
-              <ExternalLink className="w-3 h-3 shrink-0 ml-1 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+              <ExternalLink className="size-3 shrink-0 ml-1 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[opacity,transform] duration-150 ease-out" aria-hidden="true" />
             </div>
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
         </article>
         
@@ -70,20 +69,20 @@ export function HobbiesSection() {
             href={hobbies.watching.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="block rounded-xl p-3 bg-muted/25 hover:bg-muted/60 border border-border/40 transition-all duration-150 group active:scale-[0.98] shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={`watch ${hobbies.watching.title.toLowerCase()} (opens in new tab)`}
+            className="block rounded-xl p-3 bg-muted/25 hover:bg-muted/60 border border-border/40 transition-[background-color,border-color,transform] duration-150 ease-out group active:scale-[0.98] shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center gap-2">
-                <Tv className="w-3.5 h-3.5 text-foreground/80" aria-hidden="true" />
+                <Tv className="size-3.5 text-foreground/80" aria-hidden="true" />
                 <h3 className="text-xs font-semibold tracking-tight text-foreground lowercase">{hobbies.watching.title.toLowerCase()}</h3>
               </div>
-              <span className="h-1.5 w-1.5 rounded-full bg-primary/70 animate-pulse" />
+              <span className="size-1.5 rounded-full bg-primary/70 animate-pulse motion-reduce:animate-none" />
             </div>
             <div className="flex items-center justify-between text-xs text-muted-foreground group-hover:text-foreground transition-colors">
               <span className="text-[11px] truncate lowercase">{hobbies.watching.description.toLowerCase()}</span>
-              <ExternalLink className="w-3 h-3 shrink-0 ml-1 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+              <ExternalLink className="size-3 shrink-0 ml-1 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[opacity,transform] duration-150 ease-out" aria-hidden="true" />
             </div>
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
         </article>
       </div>

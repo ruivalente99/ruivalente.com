@@ -96,7 +96,8 @@ export function TerminalTabSession({
   const interactiveRef = useRef<InteractiveHandler | null>(null);
   const [interactivePrompt, setInteractivePrompt] = useState<string | null>(null);
   const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
-  const bootTime = useRef(Date.now());
+  const bootTimeRef = useRef(0);
+  const submitRef = useRef<(value: string) => void>(() => {});
 
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -144,6 +145,7 @@ export function TerminalTabSession({
   useEffect(() => {
     if (booted.current) return;
     booted.current = true;
+    bootTimeRef.current = Date.now();
 
     try {
       const unlocked = JSON.parse(localStorage.getItem(UNLOCKED_KEY) || "[]");
@@ -180,7 +182,7 @@ export function TerminalTabSession({
 
     if (initialCommand) {
       setTimeout(() => {
-        submit(initialCommand);
+        submitRef.current(initialCommand);
       }, 100);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -267,9 +269,10 @@ export function TerminalTabSession({
       openUrl: (url: string) => window.open(url, "_blank", "noopener,noreferrer"),
       schedule,
       getHistory: () => historyRef.current,
-      bootTime: bootTime.current,
+      get bootTime() {
+        return bootTimeRef.current;
+      },
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fsRef, setCwd, print, println, printLines, clear, setUser, themeName, onThemeChange, tabId, onTitleChange, router]);
 
   // ---------- prompt ----------
@@ -318,6 +321,10 @@ export function TerminalTabSession({
     },
     [api, echoInput]
   );
+
+  useEffect(() => {
+    submitRef.current = submit;
+  }, [submit]);
 
   // ---------- tab completion ----------
   const handleTab = useCallback(() => {

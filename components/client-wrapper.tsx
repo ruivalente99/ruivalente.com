@@ -1,15 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useHydrated } from "@/lib/hooks/useHydrated";
 
 interface ClientWrapperProps {
   children: React.ReactNode;
 }
 
 export function ClientWrapper({ children }: ClientWrapperProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
 
-  // Ensure hydration
   if (!mounted) {
     return null;
   }

@@ -19,7 +19,7 @@ import { VDir, VFile, dir, file, slugify } from "./filesystem";
 export function buildFileSystem(contentMap: Record<string, string>): VDir {
   const md = (path?: string) => (path && contentMap[path]) || "";
 
-  const projectFiles: VFile[] = projects.map((p: any) =>
+  const projectFiles: VFile[] = projects.map((p) =>
     file(
       `${p.id}.md`,
       [
@@ -40,7 +40,7 @@ export function buildFileSystem(contentMap: Record<string, string>): VDir {
     )
   );
 
-  const experienceFiles: VFile[] = experiences.map((e: any) =>
+  const experienceFiles: VFile[] = experiences.map((e) =>
     file(
       `${e.id}.md`,
       [
@@ -59,7 +59,7 @@ export function buildFileSystem(contentMap: Record<string, string>): VDir {
     )
   );
 
-  const educationFiles: VFile[] = education.map((e: any) =>
+  const educationFiles: VFile[] = education.map((e) =>
     file(
       `${e.id}.md`,
       [
@@ -79,7 +79,7 @@ export function buildFileSystem(contentMap: Record<string, string>): VDir {
     )
   );
 
-  const certificateFiles: VFile[] = certificates.map((c: any) =>
+  const certificateFiles: VFile[] = certificates.map((c) =>
     file(
       `${slugify(c.name)}.md`,
       [
@@ -95,13 +95,13 @@ export function buildFileSystem(contentMap: Record<string, string>): VDir {
     )
   );
 
-  const stackFiles: VFile[] = stack.map((cat: any) =>
+  const stackFiles: VFile[] = stack.map((cat) =>
     file(
       `${slugify(cat.category)}.txt`,
       [
         `# ${cat.category}`,
         "",
-        ...cat.items.flatMap((i: any) => [
+        ...cat.items.flatMap((i) => [
           `* ${i.name}`,
           `  ${i.description}`,
           `  why: ${i.reason}`,
@@ -129,7 +129,7 @@ export function buildFileSystem(contentMap: Record<string, string>): VDir {
     "contact.txt",
     [
       `email:    ${profile.email}`,
-      ...social.map((s: any) => `${s.icon.toLowerCase().padEnd(9)} ${s.url}`),
+      ...social.map((s) => `${s.icon.toLowerCase().padEnd(9)} ${s.url}`),
       "",
       "tip: run `email` to open your mail client, `social` for clickable links.",
     ].join("\n")

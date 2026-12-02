@@ -30,7 +30,7 @@ export async function GET() {
         })),
       })),
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to fetch search data' },
       { status: 500 }

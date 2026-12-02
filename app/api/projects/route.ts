@@ -4,7 +4,7 @@ import projectsData from '@/lib/data/projects.json';
 export async function GET() {
   try {
     return NextResponse.json(projectsData.projects);
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to fetch projects' },
       { status: 500 }

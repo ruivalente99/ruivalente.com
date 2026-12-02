@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
  * Serve the terminal view at terminal.ruivalente.com.
  * (Requires the subdomain to be added to the deployment — see DOMAIN_SETUP.md.)
  */
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const host = req.headers.get("host") ?? "";
   if (host.startsWith("terminal.")) {
     const url = req.nextUrl.clone();

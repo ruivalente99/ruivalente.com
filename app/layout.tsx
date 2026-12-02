@@ -8,7 +8,6 @@ import { SearchCommand } from "@/components/search-command";
 import { LanguageToggle } from "@/components/language-toggle";
 import { AnimationToggle } from "@/components/animation-toggle";
 import { ContactForm } from "@/components/contact-form";
-import { Toaster } from "@/components/ui/toaster";
 import { Providers } from './providers';
 import { SITE_URL, SITE_NAME, absoluteUrl } from '@/lib/site';
 import { author } from '@/lib/about';
@@ -141,7 +140,6 @@ export default function RootLayout({
           </div>
           <EasterEggs />
           <DarkSideLoading />
-          <Toaster />
         </Providers>
       </body>
     </html>

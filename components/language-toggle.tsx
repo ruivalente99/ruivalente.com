@@ -7,9 +7,9 @@ export function LanguageToggle() {
   const { locale, toggleLocale } = useI18n();
 
   const isPt = locale === "pt";
-  const ariaLabel = isPt 
-    ? "switch language to english" 
-    : "mudar idioma para português";
+  const ariaLabel = isPt
+    ? "en / pt, switch language to english"
+    : "en / pt, mudar idioma para português";
 
   return (
     <button
@@ -17,8 +17,8 @@ export function LanguageToggle() {
       onClick={toggleLocale}
       className={cn(
         "relative h-8 px-2 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-border/80",
-        "text-muted-foreground hover:text-foreground transition-all duration-150 flex items-center gap-1 cursor-pointer",
-        "active:scale-[0.96] shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring font-mono text-[11px] font-semibold lowercase"
+        "text-muted-foreground hover:text-foreground transition-[color,background-color,border-color,transform] duration-150 ease-out flex items-center gap-1 cursor-pointer",
+        "active:scale-[0.96] shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring font-mono text-[11px] font-semibold lowercase"
       )}
       aria-label={ariaLabel}
       title={ariaLabel}

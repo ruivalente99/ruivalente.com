@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-doom" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="50%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0a0f1a" />
+    </linearGradient>
+    <radialGradient id="glow-doom" cx="78%" cy="28%" r="42%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28" />
+      <stop offset="60%" stop-color="#f43f5e" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid-doom" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" stroke-opacity="0.35" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-doom)" />
+  <rect width="1200" height="675" fill="url(#grid-doom)" />
+  <rect width="1200" height="675" fill="url(#glow-doom)" />
+
+  <g transform="translate(100, 110)">
+    <rect width="1000" height="480" rx="16" fill="#0f172a" stroke="#283548" stroke-width="1.5" />
+    <rect width="1000" height="44" rx="16" fill="#162033" />
+    <circle cx="28" cy="22" r="5" fill="#f43f5e" opacity="0.85" />
+    <circle cx="44" cy="22" r="5" fill="#fbbf24" opacity="0.85" />
+    <circle cx="60" cy="22" r="5" fill="#10b981" opacity="0.85" />
+    <text x="96" y="27" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="0.8">doom-scroll — herdr mod (swift + webkit)</text>
+
+    <!-- Left Info Card -->
+    <g transform="translate(36, 70)">
+      <rect width="400" height="360" rx="12" fill="#141e33" stroke="#2b3b55" stroke-width="1" />
+      <text x="24" y="44" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700">Doom Scroll</text>
+      <text x="24" y="70" fill="#22d3ee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">AGENT-GATED SHORT VIDEO COMPANION</text>
+      <text x="24" y="106" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Docked macOS WKWebView feed that unlocks strictly</text>
+      <text x="24" y="126" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">while your AI coding agent is actively working.</text>
+
+      <!-- Chips -->
+      <g transform="translate(24, 158)">
+        <rect width="74" height="26" rx="6" fill="#06b6d4" fill-opacity="0.16" stroke="#06b6d4" stroke-width="1" />
+        <text x="37" y="17" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">Swift</text>
+
+        <rect x="84" width="84" height="26" rx="6" fill="#f43f5e" fill-opacity="0.16" stroke="#f43f5e" stroke-width="1" />
+        <text x="126" y="17" fill="#fda4af" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">WKWebView</text>
+
+        <rect x="178" width="96" height="26" rx="6" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="1" />
+        <text x="226" y="17" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">Herdr Mod</text>
+      </g>
+
+      <!-- Rule rows -->
+      <g transform="translate(24, 212)">
+        <rect width="352" height="50" rx="8" fill="#18233a" stroke="#2d3e59" stroke-width="1" />
+        <circle cx="20" cy="25" r="5" fill="#10b981" />
+        <text x="36" y="23" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="12" font-weight="600">GATE: WORKING AGENT REQUIRED</text>
+        <text x="36" y="39" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">instant pause + mute on done or blocked</text>
+
+        <rect y="64" width="352" height="50" rx="8" fill="#18233a" stroke="#2d3e59" stroke-width="1" />
+        <rect x="14" y="81" width="12" height="16" rx="2" fill="#22d3ee" opacity="0.85" />
+        <text x="36" y="87" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="12" font-weight="600">TIKTOK / REELS / SHORTS</text>
+        <text x="36" y="103" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">1x-2x speed, daily quota, oauth cookie store</text>
+      </g>
+    </g>
+
+    <!-- Right Preview: Docked Phone Stage -->
+    <g transform="translate(470, 70)">
+      <rect width="490" height="360" rx="12" fill="#0b1120" stroke="#283548" stroke-width="1" />
+      <!-- Toolbar -->
+      <rect x="16" y="16" width="458" height="34" rx="8" fill="#162033" stroke="#273549" />
+      <rect x="26" y="23" width="68" height="20" rx="5" fill="#06b6d4" fill-opacity="0.22" stroke="#22d3ee" />
+      <text x="60" y="37" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">TikTok</text>
+      <rect x="102" y="23" width="64" height="20" rx="5" fill="#1e293b" />
+      <text x="134" y="37" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">Reels</text>
+      <rect x="174" y="23" width="68" height="20" rx="5" fill="#1e293b" />
+      <text x="208" y="37" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">Shorts</text>
+      <rect x="404" y="23" width="60" height="20" rx="5" fill="#10b981" fill-opacity="0.2" stroke="#10b981" />
+      <text x="434" y="37" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">LIVE</text>
+
+      <!-- Phone Stage -->
+      <rect x="145" y="64" width="200" height="236" rx="14" fill="#111a2e" stroke="#334155" stroke-width="1.5" />
+      <circle cx="245" cy="158" r="28" fill="#06b6d4" fill-opacity="0.18" stroke="#22d3ee" stroke-width="1.5" />
+      <polygon points="239,146 239,170 259,158" fill="#67e8f9" />
+      <rect x="165" y="246" width="110" height="8" rx="3" fill="#475569" />
+      <rect x="165" y="262" width="150" height="6" rx="3" fill="#334155" />
+
+      <!-- Side Controls -->
+      <g transform="translate(364, 88)">
+        <rect width="100" height="58" rx="8" fill="#162033" stroke="#2b3b55" />
+        <text x="14" y="24" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">TODAY</text>
+        <text x="14" y="45" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="15" font-weight="700">04:12</text>
+
+        <rect y="70" width="100" height="58" rx="8" fill="#162033" stroke="#2b3b55" />
+        <text x="14" y="94" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">SAVES</text>
+        <text x="14" y="115" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="15" font-weight="700">12</text>
+
+        <rect y="140" width="100" height="58" rx="8" fill="#162033" stroke="#2b3b55" />
+        <text x="14" y="164" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">SPEED</text>
+        <text x="14" y="185" fill="#fda4af" font-family="ui-monospace, monospace" font-size="15" font-weight="700">1.5x</text>
+      </g>
+
+      <!-- Bottom Strip -->
+      <rect x="16" y="312" width="458" height="34" rx="8" fill="#162033" stroke="#273549" />
+      <rect x="16" y="312" width="458" height="3" rx="1.5" fill="#10b981" />
+      <circle cx="34" cy="330" r="4" fill="#10b981" />
+      <text x="48" y="334" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11">agent working — claude-sonnet-4 · auto-cutoff armed</text>
+    </g>
+  </g>
+</svg>

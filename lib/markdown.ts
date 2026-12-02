@@ -13,7 +13,10 @@ const md = new MarkdownIt({
 // "# heading" inside a case study is demoted to h2.
 md.core.ruler.push("demote_h1", (state) => {
   for (const token of state.tokens) {
-    if ((token.type === "heading_open" || token.type === "heading_close") && token.tag === "h1") {
+    if (
+      (token.type === "heading_open" || token.type === "heading_close") &&
+      token.tag === "h1"
+    ) {
       token.tag = "h2";
     }
   }
@@ -26,7 +29,14 @@ export function renderMarkdown(source: string): string {
 /** Reads a site-relative markdown path such as "/content/projects/papyrus.md". */
 export function readMarkdownFile(contentPath: string): string | null {
   try {
-    return fs.readFileSync(path.join(process.cwd(), contentPath), "utf8");
+    const normalized = contentPath.replace(/^\/+content\//, "");
+    const parts = normalized.split("/").filter(Boolean);
+    if (parts.length !== 2) return null;
+    const [subdir, filename] = parts;
+    return fs.readFileSync(
+      path.join(process.cwd(), "content", subdir, path.basename(filename)),
+      "utf8"
+    );
   } catch {
     return null;
   }

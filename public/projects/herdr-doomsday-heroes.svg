@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-doomsday" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1019" />
+      <stop offset="50%" stop-color="#141923" />
+      <stop offset="100%" stop-color="#141619" />
+    </linearGradient>
+    <radialGradient id="glow-doomsday" cx="80%" cy="24%" r="42%">
+      <stop offset="0%" stop-color="#e07a78" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#22688d" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#141619" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid-doomsday" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#252c3a" stroke-width="1" stroke-opacity="0.3" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-doomsday)" />
+  <rect width="1200" height="675" fill="url(#grid-doomsday)" />
+  <rect width="1200" height="675" fill="url(#glow-doomsday)" />
+
+  <g transform="translate(100, 110)">
+    <rect width="1000" height="480" rx="16" fill="#141619" stroke="#2b313d" stroke-width="1.5" />
+    <rect width="1000" height="44" rx="16" fill="#1b1e24" />
+    <circle cx="28" cy="22" r="5" fill="#f43f5e" opacity="0.85" />
+    <circle cx="44" cy="22" r="5" fill="#fbbf24" opacity="0.85" />
+    <circle cx="60" cy="22" r="5" fill="#10b981" opacity="0.85" />
+    <text x="96" y="27" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="0.8">herdr-doomsday-heroes — layout &amp; cast pack</text>
+
+    <!-- Left Card -->
+    <g transform="translate(36, 70)">
+      <rect width="400" height="360" rx="12" fill="#191d24" stroke="#2f3644" stroke-width="1" />
+      <text x="24" y="44" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="21" font-weight="700">Doomsday Heroes</text>
+      <text x="24" y="70" fill="#e07a78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">VANGUARD &amp; ECLIPSE HERDR LAYOUT</text>
+      <text x="24" y="106" fill="#9ca3af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">41 pixel-art Avengers &amp; Fantastic Four sprites,</text>
+      <text x="24" y="126" fill="#9ca3af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">7 ship cockpits, Battle Arena, and Bomb Run skin.</text>
+
+      <!-- Chips -->
+      <g transform="translate(24, 158)">
+        <rect width="106" height="26" rx="6" fill="#22688d" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1" />
+        <text x="53" y="17" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">41 Sprites</text>
+
+        <rect x="116" width="84" height="26" rx="6" fill="#e07a78" fill-opacity="0.18" stroke="#e07a78" stroke-width="1" />
+        <text x="158" y="17" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">7 Ships</text>
+
+        <rect x="210" width="90" height="26" rx="6" fill="#85b99c" fill-opacity="0.18" stroke="#85b99c" stroke-width="1" />
+        <text x="255" y="17" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">2 Sides</text>
+      </g>
+
+      <g transform="translate(24, 212)">
+        <rect width="352" height="50" rx="8" fill="#1e232c" stroke="#303846" />
+        <text x="16" y="23" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="12" font-weight="600">VANGUARD (IVORY) / ECLIPSE (CARBON)</text>
+        <text x="16" y="39" fill="#9ca3af" font-family="ui-monospace, monospace" font-size="10">Quinjet, Avenjet, Helicarrier &amp; Latverian Barge</text>
+
+        <rect y="64" width="352" height="50" rx="8" fill="#1e232c" stroke="#303846" />
+        <text x="16" y="87" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="12" font-weight="600">DOOMSDAY BATTLE ARENA + BOMB RUN</text>
+        <text x="16" y="103" fill="#9ca3af" font-family="ui-monospace, monospace" font-size="10">custom pair banter: Doctor Doom / Reed Richards</text>
+      </g>
+    </g>
+
+    <!-- Right Preview: Split Vanguard + Eclipse Workspace -->
+    <g transform="translate(470, 70)">
+      <rect width="238" height="360" rx="12" fill="#f7f5ef" stroke="#d5cfc2" stroke-width="1.5" />
+      <rect width="238" height="34" rx="12" fill="#eeece5" />
+      <text x="16" y="21" fill="#28323a" font-family="ui-monospace, monospace" font-size="11" font-weight="700">VANGUARD (LIGHT)</text>
+      <rect x="14" y="48" width="210" height="44" rx="7" fill="#eeece5" stroke="#d9d4c7" />
+      <rect x="24" y="59" width="22" height="22" rx="4" fill="#22688d" />
+      <text x="56" y="70" fill="#28323a" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Avenjet · main</text>
+      <text x="56" y="83" fill="#6b7280" font-family="ui-monospace, monospace" font-size="9">40 heroes ready</text>
+      <rect x="14" y="104" width="210" height="68" rx="7" fill="#eeece5" stroke="#d9d4c7" />
+      <circle cx="28" cy="124" r="5" fill="#805a1c" />
+      <text x="42" y="128" fill="#28323a" font-family="ui-monospace, monospace" font-size="11" font-weight="600">Captain America</text>
+      <text x="42" y="144" fill="#805a1c" font-family="ui-monospace, monospace" font-size="10">Holding the line · 14m</text>
+      <rect x="14" y="186" width="210" height="154" rx="8" fill="#ffffff" stroke="#d9d4c7" />
+      <text x="26" y="212" fill="#22688d" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Fleet · 7 Ships</text>
+      <rect x="26" y="226" width="186" height="8" rx="2" fill="#d9d4c7" />
+      <rect x="26" y="244" width="150" height="8" rx="2" fill="#e5e0d5" />
+      <rect x="26" y="262" width="168" height="8" rx="2" fill="#e5e0d5" />
+
+      <!-- Eclipse Half -->
+      <g transform="translate(252, 0)">
+        <rect width="238" height="360" rx="12" fill="#141619" stroke="#2c323d" stroke-width="1.5" />
+        <rect width="238" height="34" rx="12" fill="#1b1e22" />
+        <text x="16" y="21" fill="#e07a78" font-family="ui-monospace, monospace" font-size="11" font-weight="700">ECLIPSE (DARK)</text>
+        <rect x="14" y="48" width="210" height="44" rx="7" fill="#1b1e22" stroke="#2e3440" />
+        <rect x="24" y="59" width="22" height="22" rx="4" fill="#e07a78" />
+        <text x="56" y="70" fill="#deded6" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Latverian Barge</text>
+        <text x="56" y="83" fill="#9ca3af" font-family="ui-monospace, monospace" font-size="9">+ Doctor Doom active</text>
+        <rect x="14" y="104" width="210" height="68" rx="7" fill="#1b1e22" stroke="#2e3440" />
+        <circle cx="28" cy="124" r="5" fill="#85b99c" />
+        <text x="42" y="128" fill="#deded6" font-family="ui-monospace, monospace" font-size="11" font-weight="600">Doctor Doom</text>
+        <text x="42" y="144" fill="#85b99c" font-family="ui-monospace, monospace" font-size="10">Mission complete · +12</text>
+        <rect x="14" y="186" width="210" height="154" rx="8" fill="#0f1114" stroke="#2e3440" />
+        <text x="26" y="212" fill="#e07a78" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Arena · 2v2 Active</text>
+        <rect x="26" y="226" width="186" height="8" rx="2" fill="#2e3440" />
+        <rect x="26" y="244" width="142" height="8" rx="2" fill="#242933" />
+        <rect x="26" y="262" width="166" height="8" rx="2" fill="#242933" />
+      </g>
+    </g>
+  </g>
+</svg>

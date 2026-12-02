@@ -41,6 +41,66 @@
       "skills": ["Next.js 15", "React 19", "TypeScript", "SVG Pipeline", "Vector Dilation", "JSZip", "Bun"]
     },
     {
+      "id": "doom-scroll",
+      "title": "Doom Scroll",
+      "description": "Agent-gated vertical short-video companion mod for Herdr featuring a native Swift WKWebView host, instant interrupt cutoff, playback speed controls, and daily quotas.",
+      "image": "/projects/doom-scroll.svg",
+      "demo": "https://github.com/ruivalente99/herdr-common/blob/main/doom-scroll/RECIPE.md",
+      "github": "https://github.com/ruivalente99/herdr-common/tree/main/doom-scroll",
+      "contentPath": "/content/projects/doom-scroll.md",
+      "skills": ["Swift", "WKWebView", "JavaScript", "Herdr Mod", "macOS AppKit", "WebKit", "OAuth Sessions"]
+    },
+    {
+      "id": "bomb-run",
+      "title": "Bomb Run",
+      "description": "Standalone Bomberman-style pixel-art arcade mini-game mod for Herdr with 8 decks, Nova/Echo/Line payloads, Thinking-only agent mode, and live theme skin overrides.",
+      "image": "/projects/bomb-run.svg",
+      "demo": "https://github.com/ruivalente99/herdr-common/blob/main/bomb-run/RECIPE.md",
+      "github": "https://github.com/ruivalente99/herdr-common/tree/main/bomb-run",
+      "contentPath": "/content/projects/bomb-run.md",
+      "skills": ["JavaScript", "Pixel SVG", "Herdr Mod", "Python", "Game Engine", "Skin Overrides"]
+    },
+    {
+      "id": "herdr-doomsday-heroes",
+      "title": "Doomsday Heroes for Herdr",
+      "description": "Avengers & Fantastic Four Herdr workspace layout featuring 41 pixel-art character sprites, 7 ship cockpits, Battle Simulator Arena, and coordinated Vanguard/Eclipse themes.",
+      "image": "/projects/herdr-doomsday-heroes.svg",
+      "demo": "https://github.com/ruivalente99/herdr-doomsday-heroes#readme",
+      "github": "https://github.com/ruivalente99/herdr-doomsday-heroes",
+      "contentPath": "/content/projects/herdr-doomsday-heroes.md",
+      "skills": ["Herdr Layout", "JavaScript", "Pixel Art", "Arena Engine", "Theme Systems", "Agent UI"]
+    },
+    {
+      "id": "herdr-star-wars",
+      "title": "Star Wars for Herdr",
+      "description": "Two-theme galactic command center layout for Herdr with Light Side & Dark Side appearances, 15 character sprites, 7 starship cockpits, and Lightsaber Arena.",
+      "image": "/projects/herdr-star-wars.svg",
+      "demo": "https://github.com/ruivalente99/herdr-star-wars#readme",
+      "github": "https://github.com/ruivalente99/herdr-star-wars",
+      "contentPath": "/content/projects/herdr-star-wars.md",
+      "skills": ["Herdr Layout", "JavaScript", "Pixel Art", "Dual Theme", "Fleet UI", "Battle Arena"]
+    },
+    {
+      "id": "herdr-harry-potter",
+      "title": "Harry Potter for Herdr",
+      "description": "Gryffindor & Slytherin Wizarding World Herdr layout packing 7 Hogwarts realms, 15 wizard sprites, Dueling Club arena, and the Spell Run override for Bomb Run.",
+      "image": "/projects/herdr-harry-potter.svg",
+      "demo": "https://github.com/ruivalente99/herdr-harry-potter#readme",
+      "github": "https://github.com/ruivalente99/herdr-harry-potter",
+      "contentPath": "/content/projects/herdr-harry-potter.md",
+      "skills": ["Herdr Layout", "JavaScript", "Pixel Art", "Dueling Club", "Spell Run", "Overrides"]
+    },
+    {
+      "id": "herdr-common",
+      "title": "Herdr Common",
+      "description": "Shared Herdr layout and mod engine runtime, schema validator, sync compiler CLI, and cross-pack regression test harness powering themed Herdr repositories.",
+      "image": "/projects/herdr-common.svg",
+      "demo": "https://github.com/ruivalente99/herdr-common#readme",
+      "github": "https://github.com/ruivalente99/herdr-common",
+      "contentPath": "/content/projects/herdr-common.md",
+      "skills": ["Node.js ESM", "CLI Tooling", "Schema Validation", "Herdr Mods", "Python", "node:test"]
+    },
+    {
       "id": "lazy-life",
       "title": "Lazy Life",
       "description": "An innovative electric vehicle charging management platform designed to transform the EV charging experience with seamless booking, real-time insights, and payment solutions.",

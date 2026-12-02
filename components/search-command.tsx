@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   FileText,
-  Github,
   Search,
   GraduationCap,
   Briefcase,
@@ -19,11 +18,11 @@ import {
   Terminal,
   Sparkles,
   Wand2,
-  ExternalLink,
   Languages,
   Blocks,
-  Palette,
 } from "lucide-react";
+import { SiGithub } from "react-icons/si";
+import { toast } from "sonner";
 import { Kbd } from "@ruivalente99/bibliotheca/ui";
 import {
   CommandDialog,
@@ -36,7 +35,6 @@ import {
 } from "@/components/ui/command";
 import { DialogTitle } from "@/components/ui/dialog";
 import { useData } from "@/lib/hooks/useData";
-import { useToast } from "@/components/ui/use-toast";
 import { getIcon } from "@/lib/hooks/useIconMap";
 import { useI18n } from "@/lib/i18n/context";
 import { useAnimation } from "@/lib/animation/context";
@@ -77,7 +75,6 @@ export function SearchCommand() {
   const { locale, toggleLocale, t } = useI18n();
   const { animationsEnabled, toggleAnimations } = useAnimation();
   const { openTerminal } = useTerminalWindow();
-  const { toast } = useToast();
   const { data: searchData } = useData<SearchableData>("/api/search");
   const { data: themesData, isLoading: themesLoading } = useData<{ themes: Theme[] }>("/api/themes");
 
@@ -102,16 +99,13 @@ export function SearchCommand() {
     try {
       const url = typeof window !== "undefined" ? window.location.origin : "https://ruivalente.com";
       await navigator.clipboard.writeText(url);
-      toast({
-        title: "link copied",
-        description: "portfolio url copied to clipboard.",
+      toast.success(t.command.linkCopied, {
+        description: t.command.linkCopiedDesc,
         duration: 3000,
       });
     } catch {
-      toast({
-        title: "copy failed",
-        description: "could not copy link to clipboard.",
-        variant: "destructive",
+      toast.error(t.command.copyFailed, {
+        description: t.command.copyFailedDesc,
         duration: 3000,
       });
     }
@@ -121,26 +115,15 @@ export function SearchCommand() {
   const handleThemeChange = (value: string) => {
     setTheme(value);
     if (value === "terminal") {
-      toast({
-        title: "easter egg found",
-        description: (
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-green-500" />
-            <span>welcome to terminal mode. type &apos;help&apos; in the command bar for available commands.</span>
-          </div>
-        ),
+      toast("easter egg found", {
+        description:
+          "welcome to terminal mode. type 'help' in the command bar for available commands.",
         duration: 5000,
       });
     }
     if (value === "dark-side") {
-      toast({
-        title: "easter egg found",
-        description: (
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-red-500" />
-            <span>welcome to the dark side. may the force be with you.</span>
-          </div>
-        ),
+      toast("easter egg found", {
+        description: "welcome to the dark side. may the force be with you.",
         duration: 5000,
       });
     }
@@ -188,12 +171,12 @@ export function SearchCommand() {
   };
 
   const categoryChips: Array<{ id: SearchCategory; label: string }> = [
-    { id: "all", label: "all" },
-    { id: "projects", label: "projects" },
-    { id: "experience", label: "experience" },
-    { id: "stack", label: "tech stack" },
-    { id: "actions", label: "actions" },
-    { id: "themes", label: "themes" },
+    { id: "all", label: t.command.allCategory },
+    { id: "projects", label: t.command.projects },
+    { id: "experience", label: t.command.experienceCategory },
+    { id: "stack", label: t.command.stack },
+    { id: "actions", label: t.command.actions },
+    { id: "themes", label: t.command.themes },
   ];
 
   return (
@@ -201,8 +184,7 @@ export function SearchCommand() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="relative h-8 w-full justify-start text-xs text-muted-foreground sm:pr-12 md:w-44 lg:w-60 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-border/80 transition-all duration-150 flex items-center px-2.5 gap-2 cursor-pointer active:scale-[0.98] shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lowercase"
-        aria-label={t.header.search.toLowerCase()}
+        className="relative h-8 w-full justify-start text-xs text-muted-foreground sm:pr-12 md:w-44 lg:w-60 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-border/80 transition-[color,background-color,border-color,transform] duration-150 ease-out flex items-center px-2.5 gap-2 cursor-pointer active:scale-[0.98] shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring lowercase"
       >
         <Search className="h-3.5 w-3.5 opacity-60 shrink-0" aria-hidden="true" />
         <span className="font-normal truncate">
@@ -252,49 +234,49 @@ export function SearchCommand() {
               <CommandItem value="home portfolio overview bio start" onSelect={() => navigateTo("/")}>
                 <Home className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 <div className="flex-1">
-                  <span>home</span>
+                  <span>{t.command.home}</span>
                   <p className="text-xs text-foreground/75 dark:text-muted-foreground">portfolio overview and profile</p>
                 </div>
               </CommandItem>
               <CommandItem value="projects portfolio showcase apps work applications open source" onSelect={() => navigateTo("/projects")}>
                 <FolderGit className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 <div className="flex-1">
-                  <span>projects</span>
+                  <span>{t.command.projects}</span>
                   <p className="text-xs text-foreground/75 dark:text-muted-foreground">featured applications and open source work</p>
                 </div>
               </CommandItem>
               <CommandItem value="experience work history career jobs xelerate techem openvia neoception" onSelect={() => navigateTo("/experience")}>
                 <Briefcase className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 <div className="flex-1">
-                  <span>experience</span>
+                  <span>{t.command.experience}</span>
                   <p className="text-xs text-foreground/75 dark:text-muted-foreground">work history at xelerate | techem, openvia, and neoception</p>
                 </div>
               </CommandItem>
               <CommandItem value="education university degrees academic utad informatics" onSelect={() => navigateTo("/education")}>
                 <GraduationCap className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 <div className="flex-1">
-                  <span>education</span>
+                  <span>{t.command.education}</span>
                   <p className="text-xs text-foreground/75 dark:text-muted-foreground">degrees and academic qualifications</p>
                 </div>
               </CommandItem>
               <CommandItem value="certificates courses certifications frontend masters udemy hackerrank" onSelect={() => navigateTo("/education")}>
                 <Award className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 <div className="flex-1">
-                  <span>certificates</span>
+                  <span>{t.command.certificates}</span>
                   <p className="text-xs text-foreground/75 dark:text-muted-foreground">professional certifications and courses</p>
                 </div>
               </CommandItem>
               <CommandItem value="tech & ai stack technologies languages frontend backend tools artificial intelligence copilot antigravity claude code" onSelect={() => navigateTo("/stack")}>
                 <Code className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 <div className="flex-1">
-                  <span>tech &amp; ai stack</span>
+                  <span>{t.command.stack}</span>
                   <p className="text-xs text-foreground/75 dark:text-muted-foreground">frameworks, languages, tools, and ai workflows</p>
                 </div>
               </CommandItem>
               <CommandItem value="easter eggs secrets interactive matrix dark side terminal" onSelect={() => navigateTo("/easter-eggs")}>
                 <Sparkles className="mr-2 h-4 w-4 text-primary" aria-hidden="true" />
                 <div className="flex-1">
-                  <span>easter eggs</span>
+                  <span>{t.command.easterEggs}</span>
                   <p className="text-xs text-foreground/75 dark:text-muted-foreground">discover hidden interactive secrets</p>
                 </div>
               </CommandItem>
@@ -345,15 +327,15 @@ export function SearchCommand() {
               <CommandItem value="copy portfolio link share url clipboard" onSelect={handleCopyLink}>
                 <Copy className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 <div className="flex-1">
-                  <span>copy portfolio link</span>
-                  <p className="text-xs text-foreground/75 dark:text-muted-foreground">copy url to share with others</p>
+                  <span>{t.command.copyLink}</span>
+                  <p className="text-xs text-foreground/75 dark:text-muted-foreground">{t.command.copyLinkDesc}</p>
                 </div>
               </CommandItem>
               <CommandItem value="download resume cv pdf document curriculum vitae" onSelect={handleResumeDownload}>
                 <FileText className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 <div className="flex-1">
-                  <span>download resume</span>
-                  <p className="text-xs text-foreground/75 dark:text-muted-foreground">get a pdf copy of my resume</p>
+                  <span>{t.command.downloadResume}</span>
+                  <p className="text-xs text-foreground/75 dark:text-muted-foreground">{t.command.downloadResumeDesc}</p>
                 </div>
               </CommandItem>
               <CommandItem
@@ -363,9 +345,9 @@ export function SearchCommand() {
                   setOpen(false);
                 }}
               >
-                <Github className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                <SiGithub className="mr-2 size-4 text-muted-foreground" aria-hidden="true" />
                 <div className="flex-1">
-                  <span>view github profile</span>
+                  <span>{t.command.githubProfile}</span>
                   <p className="text-xs text-foreground/75 dark:text-muted-foreground">github.com/ruivalente99</p>
                 </div>
               </CommandItem>
@@ -378,8 +360,8 @@ export function SearchCommand() {
               >
                 <Mail className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 <div className="flex-1">
-                  <span>send email</span>
-                  <p className="text-xs text-foreground/75 dark:text-muted-foreground">email@ruivalente.com</p>
+                  <span>{t.command.sendEmail}</span>
+                  <p className="text-xs text-foreground/75 dark:text-muted-foreground">{t.command.sendEmailDesc}</p>
                 </div>
               </CommandItem>
               <CommandItem
@@ -425,7 +407,7 @@ export function SearchCommand() {
 
           {/* Dynamic Search: Experience */}
           {(activeCategory === "all" || activeCategory === "experience") && searchData?.experiences && searchData.experiences.length > 0 && (
-            <CommandGroup heading="experience">
+            <CommandGroup heading={t.command.experience.toLowerCase()}>
               {searchData.experiences.map((exp) => (
                 <CommandItem
                   key={exp.id}
@@ -446,7 +428,7 @@ export function SearchCommand() {
 
           {/* Dynamic Search: Education */}
           {(activeCategory === "all" || activeCategory === "experience") && searchData?.education && searchData.education.length > 0 && (
-            <CommandGroup heading="education">
+            <CommandGroup heading={t.command.education.toLowerCase()}>
               {searchData.education.map((edu) => (
                 <CommandItem
                   key={edu.id}
@@ -467,7 +449,7 @@ export function SearchCommand() {
 
           {/* Dynamic Search: Tech Stack Categories */}
           {(activeCategory === "all" || activeCategory === "stack") && searchData?.categories && searchData.categories.length > 0 && (
-            <CommandGroup heading="tech stack">
+            <CommandGroup heading={t.command.stack.toLowerCase()}>
               {searchData.categories.map((category) => (
                 <CommandItem
                   key={category.name}
@@ -478,7 +460,7 @@ export function SearchCommand() {
                   <div className="flex-1">
                     <span>{category.name.toLowerCase()}</span>
                     <p className="text-xs text-foreground/75 dark:text-muted-foreground">
-                      {category.items.length} tools and technologies
+                      {category.items.length} {t.command.toolsSuffix}
                     </p>
                   </div>
                 </CommandItem>
@@ -490,7 +472,7 @@ export function SearchCommand() {
 
           {/* Appearance & Themes */}
           {(activeCategory === "all" || activeCategory === "themes") && !themesLoading && themesData?.themes && (
-            <CommandGroup heading="themes & appearance">
+            <CommandGroup heading={t.command.themesHeading}>
               {themesData.themes.map(({ name, value, icon, description, hidden }) => {
                 if (value === "terminal") {
                   return (
@@ -594,16 +576,16 @@ export function SearchCommand() {
             <span className="flex items-center gap-1">
               <Kbd keys={["up"]} size="xs" variant="default" />
               <Kbd keys={["down"]} size="xs" variant="default" />
-              <span className="ml-0.5">navigate</span>
+              <span className="ml-0.5">{t.command.navigate}</span>
             </span>
             <span className="flex items-center gap-1">
               <Kbd keys={["enter"]} size="xs" variant="default" />
-              <span className="ml-0.5">select</span>
+              <span className="ml-0.5">{t.command.select}</span>
             </span>
           </div>
           <span className="flex items-center gap-1">
             <Kbd keys={["esc"]} size="xs" variant="default" />
-            <span className="ml-0.5">close</span>
+            <span className="ml-0.5">{t.command.close}</span>
           </span>
         </div>
       </CommandDialog>

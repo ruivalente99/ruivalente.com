@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-sw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090e17" />
+      <stop offset="50%" stop-color="#121822" />
+      <stop offset="100%" stop-color="#141619" />
+    </linearGradient>
+    <radialGradient id="glow-sw" cx="76%" cy="28%" r="44%">
+      <stop offset="0%" stop-color="#4c96b5" stop-opacity="0.30" />
+      <stop offset="60%" stop-color="#e07a78" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#141619" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="stars-sw" width="50" height="50" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="14" r="1" fill="#64748b" opacity="0.35" />
+      <circle cx="38" cy="36" r="1" fill="#94a3b8" opacity="0.25" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-sw)" />
+  <rect width="1200" height="675" fill="url(#stars-sw)" />
+  <rect width="1200" height="675" fill="url(#glow-sw)" />
+
+  <g transform="translate(100, 110)">
+    <rect width="1000" height="480" rx="16" fill="#12161d" stroke="#293242" stroke-width="1.5" />
+    <rect width="1000" height="44" rx="16" fill="#191f2a" />
+    <circle cx="28" cy="22" r="5" fill="#f43f5e" opacity="0.85" />
+    <circle cx="44" cy="22" r="5" fill="#fbbf24" opacity="0.85" />
+    <circle cx="60" cy="22" r="5" fill="#10b981" opacity="0.85" />
+    <text x="96" y="27" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="0.8">herdr-star-wars — command center layout</text>
+
+    <!-- Left Card -->
+    <g transform="translate(36, 70)">
+      <rect width="400" height="360" rx="12" fill="#171d27" stroke="#2c3749" stroke-width="1" />
+      <text x="24" y="44" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700">Star Wars for Herdr</text>
+      <text x="24" y="70" fill="#4c96b5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">GALACTIC AGENT &amp; FLEET COMMAND CENTER</text>
+      <text x="24" y="106" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">15 pixel-art characters, 7 dual-appearance cockpits,</text>
+      <text x="24" y="126" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Battle Simulator arena, and Bomb Run integration.</text>
+
+      <!-- Chips -->
+      <g transform="translate(24, 158)">
+        <rect width="106" height="26" rx="6" fill="#4c96b5" fill-opacity="0.18" stroke="#4c96b5" stroke-width="1" />
+        <text x="53" y="17" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">15 Cast</text>
+
+        <rect x="116" width="84" height="26" rx="6" fill="#a8875a" fill-opacity="0.18" stroke="#a8875a" stroke-width="1" />
+        <text x="158" y="17" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">7 Ships</text>
+
+        <rect x="210" width="110" height="26" rx="6" fill="#e07a78" fill-opacity="0.18" stroke="#e07a78" stroke-width="1" />
+        <text x="265" y="17" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">Dark/Light</text>
+      </g>
+
+      <g transform="translate(24, 212)">
+        <rect width="352" height="50" rx="8" fill="#1c2330" stroke="#2c3749" />
+        <text x="16" y="23" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="12" font-weight="600">HYPERSPACE / DEEP SPACE / TRENCH RUN</text>
+        <text x="16" y="39" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">live duration timers &amp; priority agent triage</text>
+
+        <rect y="64" width="352" height="50" rx="8" fill="#1c2330" stroke="#2c3749" />
+        <text x="16" y="87" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="12" font-weight="600">MILLENNIUM FALCON · X-WING · TIE FIGHTER</text>
+        <text x="16" y="103" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">cockpit backgrounds paired per space &amp; theme</text>
+      </g>
+    </g>
+
+    <!-- Right Preview: Fleet + Agent Matrix -->
+    <g transform="translate(470, 70)">
+      <rect width="490" height="360" rx="12" fill="#0d1016" stroke="#293242" />
+      <!-- Sidebar Column -->
+      <rect x="16" y="16" width="166" height="328" rx="8" fill="#161a22" stroke="#293242" />
+      <text x="28" y="38" fill="#4c96b5" font-family="ui-monospace, monospace" font-size="10" font-weight="700">FLEET</text>
+      <rect x="26" y="48" width="146" height="32" rx="6" fill="#1f2633" stroke="#4c96b5" />
+      <text x="36" y="68" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11" font-weight="600">Millennium Falcon</text>
+      <rect x="26" y="88" width="146" height="28" rx="6" fill="#1b202b" />
+      <text x="36" y="106" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">X-wing · feat/ui</text>
+      <rect x="26" y="122" width="146" height="28" rx="6" fill="#1b202b" />
+      <text x="36" y="140" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Star Destroyer</text>
+
+      <text x="28" y="176" fill="#e07a78" font-family="ui-monospace, monospace" font-size="10" font-weight="700">SQUAD</text>
+      <rect x="26" y="186" width="146" height="44" rx="6" fill="#1f242f" />
+      <circle cx="38" cy="202" r="4" fill="#d5b77c" />
+      <text x="50" y="206" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Darth Vader</text>
+      <text x="50" y="220" fill="#d5b77c" font-family="ui-monospace, monospace" font-size="9">Hyperspace · opus</text>
+
+      <rect x="26" y="238" width="146" height="44" rx="6" fill="#1f242f" />
+      <circle cx="38" cy="254" r="4" fill="#85b99c" />
+      <text x="50" y="258" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Luke Skywalker</text>
+      <text x="50" y="272" fill="#85b99c" font-family="ui-monospace, monospace" font-size="9">Mission complete</text>
+
+      <!-- Main Work Pane -->
+      <rect x="196" y="16" width="278" height="286" rx="8" fill="#141820" stroke="#2c3545" />
+      <rect x="196" y="16" width="278" height="32" rx="8" fill="#1b202b" />
+      <text x="210" y="36" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10" font-weight="600">star-wars-tabs · Files | Changes | Bomb Run</text>
+      <!-- Duel / Saber clash visual -->
+      <line x1="250" y1="220" x2="365" y2="115" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
+      <line x1="420" y1="220" x2="305" y2="115" stroke="#f43f5e" stroke-width="5" stroke-linecap="round" />
+      <circle cx="335" cy="142" r="14" fill="#ffffff" fill-opacity="0.25" />
+      <text x="335" y="264" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">ARENA · LIGHT SIDE vs DARK SIDE</text>
+
+      <!-- Bottom Status -->
+      <rect x="196" y="312" width="278" height="32" rx="6" fill="#1b202b" stroke="#2c3545" />
+      <text x="210" y="332" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">local · main · 1 working · 1 done</text>
+    </g>
+  </g>
+</svg>

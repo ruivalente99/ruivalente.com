@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, Globe, ArrowRight } from "lucide-react";
+import { Globe, ArrowRight } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import type { Project } from "@/lib/types";
@@ -43,7 +44,7 @@ export function ProjectCard({ project, delay = 0 }: ProjectCardProps) {
           </Button>
           <Button variant="ghost" size="sm" asChild>
             <a href={project.github} target="_blank" rel="noopener noreferrer">
-              <Github className="w-3 h-3 mr-1" /> github
+              <SiGithub className="size-3 mr-1" /> github
             </a>
           </Button>
           <Button 

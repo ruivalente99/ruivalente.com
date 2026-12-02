@@ -1,40 +1,36 @@
-import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
+import { NextRequest, NextResponse } from "next/server";
+import fs from "fs";
+import path from "path";
 
-export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
+export async function GET(
+  _request: NextRequest,
+  { params }: { params: Promise<{ slug: string }> }
+) {
   try {
     const { slug } = await params;
-    
-    // Try different possible filenames
-    const possiblePaths = [
-      path.join(process.cwd(), 'content', 'projects', `${slug}.md`),
-      path.join(process.cwd(), 'content', 'projects', `${slug === 'lazy-life' ? 'lazylife' : slug}.md`)
+    const safeSlug = path.basename(slug);
+
+    const candidates = [
+      `${safeSlug}.md`,
+      `${safeSlug === "lazy-life" ? "lazylife" : safeSlug}.md`,
     ];
 
-    let content = '';
-    let filePath = '';
-
-    for (const possiblePath of possiblePaths) {
-      if (fs.existsSync(possiblePath)) {
-        content = fs.readFileSync(possiblePath, 'utf8');
-        filePath = possiblePath;
-        break;
+    for (const filename of candidates) {
+      const targetPath = path.join(process.cwd(), "content", "projects", filename);
+      if (fs.existsSync(targetPath)) {
+        const content = fs.readFileSync(targetPath, "utf8");
+        const lastModified = fs.statSync(targetPath).mtime.toISOString();
+        return NextResponse.json({
+          content,
+          filePath: `/content/projects/${filename}`,
+          lastModified,
+        });
       }
     }
 
-    if (!content) {
-      return NextResponse.json({ error: 'Content not found' }, { status: 404 });
-    }
-
-    return NextResponse.json({
-      content,
-      filePath: filePath.replace(process.cwd(), ''),
-      lastModified: fs.statSync(filePath).mtime.toISOString()
-    });
-
+    return NextResponse.json({ error: "Content not found" }, { status: 404 });
   } catch (error) {
-    console.error('Error reading project content:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    console.error("Error reading project content:", error);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

@@ -393,7 +393,11 @@ export function VimEditor({ filename, content, readOnly, onSave, onExit }: VimPr
               </span>
             )}
             <span className="whitespace-pre-wrap break-all">
-              {r === row ? renderCursorLine(line, col, mode, cursorRef) : line || " "}
+              {r === row ? (
+                <CursorLine line={line} col={col} mode={mode} ref={cursorRef} />
+              ) : (
+                line || " "
+              )}
             </span>
           </div>
         ))}
@@ -433,12 +437,17 @@ export function VimEditor({ filename, content, readOnly, onSave, onExit }: VimPr
   );
 }
 
-function renderCursorLine(
-  line: string,
-  col: number,
-  mode: Mode,
-  cursorRef: React.RefObject<HTMLSpanElement | null>
-) {
+function CursorLine({
+  line,
+  col,
+  mode,
+  ref,
+}: {
+  line: string;
+  col: number;
+  mode: Mode;
+  ref: React.Ref<HTMLSpanElement>;
+}) {
   const c = Math.min(col, Math.max(0, line.length));
   const before = line.slice(0, c);
   const at = line[c] ?? " ";
@@ -446,7 +455,7 @@ function renderCursorLine(
   return (
     <>
       {before}
-      <span ref={cursorRef} className={mode === "insert" ? "vim-cursor-insert" : "vim-cursor"}>
+      <span ref={ref} className={mode === "insert" ? "vim-cursor-insert" : "vim-cursor"}>
         {at}
       </span>
       {after}

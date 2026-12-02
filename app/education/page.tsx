@@ -7,6 +7,7 @@ import { useData } from "@/lib/hooks/useData";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useI18n } from "@/lib/i18n/context";
 
 interface Education {
   id: string;
@@ -25,6 +26,7 @@ interface Certificate {
 
 export default function EducationPage() {
   const router = useRouter();
+  const { t } = useI18n();
   const { data: education, isLoading: eduLoading } = useData<Education[]>("/api/education");
   const { data: certificates, isLoading: certLoading } = useData<Certificate[]>("/api/certificates");
 
@@ -35,7 +37,7 @@ export default function EducationPage() {
   return (
     <div className="min-h-screen bg-background text-foreground lowercase">
       {/* Harmonized Hero Section */}
-      <header className="relative border-b border-border/60 bg-gradient-to-b from-muted/30 via-background to-background overflow-hidden">
+      <header className="relative border-b border-border/60 bg-linear-to-b from-muted/30 via-background to-background overflow-hidden">
         <div
           className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent"
           aria-hidden="true"
@@ -54,25 +56,28 @@ export default function EducationPage() {
               variant="ghost"
               size="sm"
               onClick={() => router.back()}
-              className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] transition-all lowercase"
-              aria-label="back to previous view"
+              className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] lowercase"
+              aria-label={t.common.backToPrevious}
             >
-              <ArrowLeft className="w-4 h-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5" aria-hidden="true" />
-              <span>back</span>
+              <ArrowLeft
+                className="size-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
+              <span>{t.common.back}</span>
             </Button>
 
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
-                <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>academic background</span>
+            <div className="flex flex-col gap-4">
+              <div className="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
+                <GraduationCap className="size-3.5" aria-hidden="true" />
+                <span>{t.pages.education.badge}</span>
               </div>
 
-              <div className="space-y-2">
+              <div className="flex flex-col gap-2">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
-                  education &amp; qualifications
+                  {t.pages.education.title}
                 </h1>
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-                  academic degrees, certifications, and specialized technical qualifications.
+                  {t.pages.education.subtitle}
                 </p>
               </div>
             </div>
@@ -81,29 +86,32 @@ export default function EducationPage() {
       </header>
 
       <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
-        <div className="space-y-12">
+        <div className="flex flex-col gap-12">
           {/* Education Section */}
-          <section className="space-y-5">
+          <section className="flex flex-col gap-5">
             <div className="flex items-center justify-between border-b border-border/50 pb-3">
               <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-primary" aria-hidden="true" />
-                <span>academic degrees</span>
+                <GraduationCap className="size-4 text-primary" aria-hidden="true" />
+                <span>{t.pages.education.degreesHeading}</span>
               </h2>
               <span className="text-xs font-mono text-muted-foreground">
-                {education?.length || 0} degrees
+                {education?.length || 0} {t.pages.education.degreesCountLabel}
               </span>
             </div>
 
-            <div className="space-y-4">
+            <div className="flex flex-col gap-4">
               {education?.map((edu) => (
                 <article
                   key={edu.id}
-                  className="reveal-up hover:scale-[1.01] relative group rounded-2xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 p-6 md:p-7 shadow-2xs transition-all duration-200"
+                  className="reveal-up hover:scale-[1.01] relative group rounded-2xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 p-6 md:p-7 shadow-2xs transition-[border-color,background-color,transform] duration-200 ease-out"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex-1">
                       <h3 className="text-lg md:text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
-                        <Link href={`/education/${edu.id}`} className="focus:outline-none focus-visible:underline">
+                        <Link
+                          href={`/education/${edu.id}`}
+                          className="focus:outline-hidden focus-visible:underline"
+                        >
                           <span className="absolute inset-0" aria-hidden="true" />
                           {edu.degree}
                         </Link>
@@ -120,12 +128,15 @@ export default function EducationPage() {
                         href={edu.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                         aria-label={`visit ${edu.school.toLowerCase()} website (opens in new tab)`}
                       >
-                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                        <ExternalLink className="size-4" aria-hidden="true" />
                       </a>
-                      <ChevronRight className="w-4 h-4 text-muted-foreground pointer-events-none group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                      <ChevronRight
+                        className="size-4 text-muted-foreground pointer-events-none group-hover:translate-x-0.5 transition-transform"
+                        aria-hidden="true"
+                      />
                     </div>
                   </div>
                 </article>
@@ -134,14 +145,14 @@ export default function EducationPage() {
           </section>
 
           {/* Certificates Section */}
-          <section className="space-y-5">
+          <section className="flex flex-col gap-5">
             <div className="flex items-center justify-between border-b border-border/50 pb-3">
               <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-                <Award className="w-4 h-4 text-primary" aria-hidden="true" />
-                <span>certifications</span>
+                <Award className="size-4 text-primary" aria-hidden="true" />
+                <span>{t.pages.education.certsHeading}</span>
               </h2>
               <span className="text-xs font-mono text-muted-foreground">
-                {certificates?.length || 0} certified
+                {certificates?.length || 0} {t.pages.education.certsCountLabel}
               </span>
             </div>
 
@@ -149,15 +160,13 @@ export default function EducationPage() {
               {certificates?.map((cert, index) => (
                 <article
                   key={index}
-                  className="reveal-up hover:scale-[1.01] rounded-xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 p-5 shadow-2xs transition-all duration-200 flex flex-col justify-between"
+                  className="reveal-up hover:scale-[1.01] rounded-xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 p-5 shadow-2xs transition-[border-color,background-color,transform] duration-200 ease-out flex flex-col justify-between"
                 >
                   <div>
                     <h3 className="text-base font-semibold tracking-tight text-foreground mb-1">
                       {cert.name}
                     </h3>
-                    <p className="text-sm text-muted-foreground">
-                      {cert.issuer}
-                    </p>
+                    <p className="text-sm text-muted-foreground">{cert.issuer}</p>
                   </div>
 
                   <div className="flex items-center justify-between pt-3 border-t border-border/40 mt-4">
@@ -166,11 +175,11 @@ export default function EducationPage() {
                       href={cert.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:underline lowercase"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary transition-colors focus-visible:outline-hidden focus-visible:underline lowercase"
                       aria-label={`view ${cert.name.toLowerCase()} certificate credential (opens in new tab)`}
                     >
-                      <span>credential</span>
-                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      <span>{t.pages.education.credential}</span>
+                      <ExternalLink className="size-3" aria-hidden="true" />
                     </a>
                   </div>
                 </article>
@@ -188,10 +197,10 @@ function EducationSkeleton() {
     <div className="min-h-screen bg-background text-foreground">
       <div className="border-b border-border/60 bg-muted/20">
         <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6">
             <div className="h-8 w-20 bg-muted rounded-md animate-pulse" />
             <div className="h-5 w-32 bg-muted rounded-full animate-pulse" />
-            <div className="space-y-3">
+            <div className="flex flex-col gap-3">
               <div className="h-10 w-3/4 bg-muted rounded-md animate-pulse" />
               <div className="h-5 w-1/2 bg-muted rounded-md animate-pulse" />
             </div>
@@ -200,13 +209,16 @@ function EducationSkeleton() {
       </div>
 
       <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
-        <div className="space-y-10">
+        <div className="flex flex-col gap-10">
           {[1, 2].map((section) => (
-            <div key={section} className="space-y-4">
+            <div key={section} className="flex flex-col gap-4">
               <div className="h-6 w-36 bg-muted rounded animate-pulse" />
-              <div className="space-y-4">
+              <div className="flex flex-col gap-4">
                 {[1, 2].map((i) => (
-                  <div key={i} className="p-6 rounded-2xl border border-border/70 bg-card/60 space-y-3">
+                  <div
+                    key={i}
+                    className="p-6 rounded-2xl border border-border/70 bg-card/60 flex flex-col gap-3"
+                  >
                     <Skeleton className="h-6 w-2/3" />
                     <Skeleton className="h-4 w-1/3" />
                   </div>

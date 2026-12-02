@@ -10,6 +10,7 @@ import { ReactNode } from "react";
 import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { AuthorBio } from "@/components/author-bio";
 import type { Crumb } from "@/lib/structured-data";
+import { useI18n } from "@/lib/i18n/context";
 
 export interface ActionButton {
   label: string;
@@ -61,6 +62,7 @@ export function DetailLayout({
   related,
 }: DetailLayoutProps) {
   const router = useRouter();
+  const { t } = useI18n();
 
   if (isLoading) {
     return <DetailSkeleton />;
@@ -69,18 +71,18 @@ export function DetailLayout({
   const getTypeIcon = () => {
     switch (type) {
       case "project":
-        return <Code2 className="w-3.5 h-3.5" aria-hidden="true" />;
+        return <Code2 className="size-3.5" aria-hidden="true" />;
       case "education":
-        return <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />;
+        return <GraduationCap className="size-3.5" aria-hidden="true" />;
       default:
-        return <Building className="w-3.5 h-3.5" aria-hidden="true" />;
+        return <Building className="size-3.5" aria-hidden="true" />;
     }
   };
 
   return (
     <div className="min-h-screen bg-background text-foreground lowercase">
       {/* Hero Section */}
-      <header className="relative border-b border-border/60 bg-gradient-to-b from-muted/30 via-background to-background overflow-hidden lowercase">
+      <header className="relative border-b border-border/60 bg-linear-to-b from-muted/30 via-background to-background overflow-hidden lowercase">
         {/* Subtle theme-aware accent ambient lighting */}
         <div
           className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent"
@@ -96,23 +98,26 @@ export function DetailLayout({
               variant="ghost"
               size="sm"
               onClick={() => router.back()}
-              className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] transition-all lowercase"
-              aria-label="back to previous view"
+              className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] lowercase"
+              aria-label={t.common.backToPrevious}
             >
-              <ArrowLeft className="w-4 h-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5" aria-hidden="true" />
-              <span>back</span>
+              <ArrowLeft
+                className="size-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
+              <span>{t.common.back}</span>
             </Button>
 
-            <div className="space-y-5">
+            <div className="flex flex-col gap-5">
               {/* Type Micro-Badge */}
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
+              <div className="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
                 {getTypeIcon()}
                 <span className="lowercase">{type}</span>
               </div>
 
               {/* Title & Actions Row */}
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                <div className="space-y-3 flex-1">
+                <div className="flex flex-col gap-3 flex-1">
                   <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
                     {title}
                   </h1>
@@ -127,14 +132,16 @@ export function DetailLayout({
                   <div className="flex flex-wrap items-center gap-3.5 pt-1 text-xs sm:text-sm text-muted-foreground">
                     {year && (
                       <div className="flex items-center gap-1.5 font-medium">
-                        <Calendar className="w-4 h-4 opacity-70" aria-hidden="true" />
+                        <Calendar className="size-4 opacity-70" aria-hidden="true" />
                         <span>{year}</span>
                       </div>
                     )}
                     {metadata.map((item, index) => (
                       <div key={index} className="flex items-center gap-1.5">
                         <span className="opacity-40" aria-hidden="true">•</span>
-                        <span className="opacity-70 flex items-center" aria-hidden="true">{item.icon}</span>
+                        <span className="opacity-70 flex items-center" aria-hidden="true">
+                          {item.icon}
+                        </span>
                         <span className="font-medium">{item.value}</span>
                       </div>
                     ))}
@@ -150,7 +157,7 @@ export function DetailLayout({
                         variant={action.variant || "outline"}
                         size="sm"
                         asChild
-                        className="h-9 px-3.5 rounded-lg border-border/70 hover:border-border text-xs sm:text-sm font-medium shadow-2xs active:scale-[0.96] transition-all"
+                        className="h-9 px-3.5 rounded-lg border-border/70 hover:border-border text-xs sm:text-sm font-medium shadow-2xs active:scale-[0.96]"
                       >
                         <a
                           href={action.href}
@@ -189,7 +196,7 @@ export function DetailLayout({
 
       {/* Main Content Area */}
       <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
-        <div className="space-y-8 reveal-up">
+        <div className="flex flex-col gap-8 reveal-up">
           {/* Optional Project Hero Image Banner */}
           {image && (
             <div className="relative aspect-video md:aspect-[21/9] rounded-2xl overflow-hidden border border-border/70 shadow-xs bg-muted/20">
@@ -220,7 +227,7 @@ export function DetailLayout({
           {showAuthor && <AuthorBio />}
 
           {related && related.links.length > 0 && (
-            <nav aria-label={related.heading} className="space-y-3">
+            <nav aria-label={related.heading} className="flex flex-col gap-3">
               <h2 className="text-sm font-semibold tracking-tight text-muted-foreground lowercase">
                 {related.heading}
               </h2>
@@ -249,10 +256,10 @@ function DetailSkeleton() {
     <div className="min-h-screen bg-background text-foreground">
       <div className="border-b border-border/60 bg-muted/20">
         <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6">
             <div className="h-8 w-20 bg-muted rounded-md animate-pulse" />
             <div className="h-5 w-28 bg-muted rounded-full animate-pulse" />
-            <div className="space-y-3">
+            <div className="flex flex-col gap-3">
               <div className="h-10 w-3/4 bg-muted rounded-md animate-pulse" />
               <div className="h-5 w-1/2 bg-muted rounded-md animate-pulse" />
               <div className="h-4 w-1/3 bg-muted rounded-md animate-pulse" />
@@ -268,15 +275,15 @@ function DetailSkeleton() {
 
       <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
         <Card className="rounded-2xl border border-border/80 p-6 sm:p-10 lg:p-12">
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6">
             <div className="h-7 w-1/3 bg-muted rounded-md animate-pulse" />
-            <div className="space-y-3">
+            <div className="flex flex-col gap-3">
               <div className="h-4 w-full bg-muted rounded-md animate-pulse" />
               <div className="h-4 w-5/6 bg-muted rounded-md animate-pulse" />
               <div className="h-4 w-4/6 bg-muted rounded-md animate-pulse" />
             </div>
             <div className="h-6 w-1/4 bg-muted rounded-md animate-pulse" />
-            <div className="space-y-3">
+            <div className="flex flex-col gap-3">
               <div className="h-4 w-full bg-muted rounded-md animate-pulse" />
               <div className="h-4 w-3/4 bg-muted rounded-md animate-pulse" />
             </div>

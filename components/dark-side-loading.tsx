@@ -9,22 +9,20 @@ export function DarkSideLoading() {
   const [showLoading, setShowLoading] = useState(false);
   const [previousTheme, setPreviousTheme] = useState(theme);
 
-  useEffect(() => {
-    // Only show loading when switching TO dark-side theme
-    if (theme === 'dark-side' && previousTheme !== 'dark-side') {
-      setShowLoading(true);
-      
-      // Hide loading screen after animation
-      const timer = setTimeout(() => {
-        setShowLoading(false);
-      }, 3000);
-
-      return () => clearTimeout(timer);
-    }
-
-    // Update previous theme
+  if (theme !== previousTheme) {
     setPreviousTheme(theme);
-  }, [theme, previousTheme]);
+    if (theme === "dark-side" && previousTheme !== undefined) {
+      setShowLoading(true);
+    }
+  }
+
+  useEffect(() => {
+    if (!showLoading) return;
+    const timer = setTimeout(() => {
+      setShowLoading(false);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [showLoading]);
 
   return (
     <AnimatePresence mode="wait">

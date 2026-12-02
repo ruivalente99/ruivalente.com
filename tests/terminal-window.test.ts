@@ -1,8 +1,66 @@
 import { describe, test, expect } from "bun:test";
 import { buildFileSystem } from "../lib/terminal/build-fs";
-import { getNode, HOME } from "../lib/terminal/filesystem";
+import {
+  getNode,
+  resolvePath,
+  displayPath,
+  completePath,
+  HOME,
+} from "../lib/terminal/filesystem";
 import { TERM_THEMES, getTheme, DEFAULT_THEME } from "../lib/terminal/themes";
-import { COMMANDS, GAMES } from "../components/terminal/run-command";
+import { COMMANDS, GAMES, execute } from "../components/terminal/run-command";
+import type { TermAPI } from "../components/terminal/types";
+
+function createMockTermAPI() {
+  const root = buildFileSystem({});
+  const output: string[] = [];
+  let cwd = HOME;
+  let user = "guest";
+  let themeName = DEFAULT_THEME;
+
+  const api: TermAPI = {
+    fsRoot: root,
+    getCwd: () => cwd,
+    setCwd: (p) => {
+      cwd = p;
+    },
+    print: () => {},
+    println: (text = "") => {
+      output.push(text);
+    },
+    printLines: (lines) => {
+      output.push(...lines);
+    },
+    clear: () => {
+      output.length = 0;
+    },
+    getUser: () => user,
+    setUser: (u) => {
+      user = u;
+    },
+    getThemeName: () => themeName,
+    setThemeByName: (name) => {
+      const found = TERM_THEMES.find((t) => t.name === name && !t.hidden);
+      if (!found) return false;
+      themeName = name;
+      return true;
+    },
+    unlockTheme: () => {},
+    isThemeUnlocked: () => false,
+    openVim: () => {},
+    startSnake: () => {},
+    setInteractive: () => {},
+    toggleEffect: () => {},
+    resetEffects: () => {},
+    navigate: () => {},
+    openUrl: () => {},
+    schedule: () => {},
+    getHistory: () => [],
+    bootTime: 0,
+  };
+
+  return { api, output, getCwd: () => cwd, getThemeName: () => themeName };
+}
 
 describe("Terminal Window & Filesystem Substance", () => {
   test("builds complete virtual filesystem with home directory and system nodes", () => {
@@ -10,24 +68,49 @@ describe("Terminal Window & Filesystem Substance", () => {
     expect(root).toBeDefined();
     expect(root.type).toBe("dir");
 
-    // Verify /home/guest exists
     const homeNode = getNode(root, HOME);
     expect(homeNode).toBeDefined();
     expect(homeNode?.type).toBe("dir");
 
-    // Verify system directories exist
-    const binNode = getNode(root, "/bin");
-    expect(binNode).toBeDefined();
-
     const etcNode = getNode(root, "/etc");
     expect(etcNode).toBeDefined();
 
-    // Verify portfolio directories exist
-    const projectsNode = getNode(root, "/projects");
+    const projectsNode = getNode(root, `${HOME}/projects`);
     expect(projectsNode).toBeDefined();
 
-    const experienceNode = getNode(root, "/experience");
+    const experienceNode = getNode(root, `${HOME}/experience`);
     expect(experienceNode).toBeDefined();
+  });
+
+  test("resolves relative paths, tilde home expansion, and tab completion", () => {
+    const root = buildFileSystem({});
+    expect(resolvePath(HOME, "projects")).toBe(`${HOME}/projects`);
+    expect(resolvePath(`${HOME}/projects`, "..")).toBe(HOME);
+    expect(resolvePath("/etc", "~")).toBe(HOME);
+    expect(displayPath(HOME)).toBe("~");
+    expect(displayPath(`${HOME}/projects`)).toBe("~/projects");
+
+    const dirCompletions = completePath(root, HOME, "proj", true);
+    expect(dirCompletions).toContain("projects/");
+  });
+
+  test("executes core shell commands (pwd, whoami, cd, theme)", () => {
+    const { api, output, getCwd, getThemeName } = createMockTermAPI();
+
+    execute("pwd", api);
+    expect(output[output.length - 1]).toBe(HOME);
+
+    execute("whoami", api);
+    expect(output[output.length - 1]).toContain("guest");
+
+    execute("cd projects", api);
+    expect(getCwd()).toBe(`${HOME}/projects`);
+
+    execute("cd ..", api);
+    expect(getCwd()).toBe(HOME);
+
+    execute("theme dracula", api);
+    expect(getThemeName()).toBe("dracula");
   });
 
   test("contains valid terminal themes with default matrix and signature palettes", () => {

@@ -137,7 +137,7 @@ export async function POST(request: NextRequest) {
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'invalid form data', details: error.errors },
+        { error: 'invalid form data', details: error.issues },
         { status: 400 }
       );
     }

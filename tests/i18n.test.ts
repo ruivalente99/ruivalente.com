@@ -1,9 +1,30 @@
 import { describe, test, expect } from "bun:test";
-import { translations, type Locale, type TranslationDictionary } from "../lib/i18n/translations";
+import { translations, type TranslationDictionary } from "../lib/i18n/translations";
+
+const EMOJI_REGEX = /[\uD800-\uDBFF][\uDC00-\uDFFF]|\u2600-\u27BF/;
+
+function assertDeepKeyParity(
+  enObj: Record<string, unknown>,
+  ptObj: Record<string, unknown>
+) {
+  const enKeys = Object.keys(enObj).sort();
+  const ptKeys = Object.keys(ptObj).sort();
+  expect(enKeys).toEqual(ptKeys);
+
+  for (const key of enKeys) {
+    const enVal = enObj[key];
+    const ptVal = ptObj[key];
+    expect(typeof enVal).toBe(typeof ptVal);
+    if (typeof enVal === "object" && enVal !== null) {
+      assertDeepKeyParity(
+        enVal as Record<string, unknown>,
+        ptVal as Record<string, unknown>
+      );
+    }
+  }
+}
 
 describe("Internationalization (i18n) Parity & Completeness", () => {
-  const locales: Locale[] = ["en", "pt"];
-
   test("contains both English and Portuguese dictionaries", () => {
     expect(translations.en).toBeDefined();
     expect(translations.pt).toBeDefined();
@@ -16,7 +37,7 @@ describe("Internationalization (i18n) Parity & Completeness", () => {
       "bento",
       "command",
       "footer",
-      "common"
+      "common",
     ];
 
     for (const section of sections) {
@@ -25,40 +46,31 @@ describe("Internationalization (i18n) Parity & Completeness", () => {
     }
   });
 
-  test("bento section keys match exactly between English and Portuguese", () => {
-    const enBentoKeys = Object.keys(translations.en.bento).sort();
-    const ptBentoKeys = Object.keys(translations.pt.bento).sort();
-    expect(enBentoKeys).toEqual(ptBentoKeys);
-
-    for (const subKey of Object.keys(translations.en.bento)) {
-      const enSubObj = (translations.en.bento as Record<string, unknown>)[subKey];
-      const ptSubObj = (translations.pt.bento as Record<string, unknown>)[subKey];
-
-      if (typeof enSubObj === "object" && enSubObj !== null) {
-        expect(Object.keys(enSubObj).sort()).toEqual(Object.keys(ptSubObj as Record<string, unknown>).sort());
-      }
-    }
+  test("all nested translation keys match recursively between English and Portuguese", () => {
+    assertDeepKeyParity(
+      translations.en as unknown as Record<string, unknown>,
+      translations.pt as unknown as Record<string, unknown>
+    );
   });
 
-  test("command palette keys match between English and Portuguese", () => {
-    const enCommandKeys = Object.keys(translations.en.command).sort();
-    const ptCommandKeys = Object.keys(translations.pt.command).sort();
-    expect(enCommandKeys).toEqual(ptCommandKeys);
-  });
-
-  test("no translation strings are empty or undefined", () => {
-    function assertNoEmptyStrings(obj: Record<string, unknown>, prefix = "") {
-      for (const [key, val] of Object.entries(obj)) {
-        const fullKey = prefix ? `${prefix}.${key}` : key;
+  test("no translation strings are empty, undefined, or contain emojis", () => {
+    function assertCleanStrings(obj: Record<string, unknown>) {
+      for (const val of Object.values(obj)) {
         if (typeof val === "string") {
           expect(val.trim().length).toBeGreaterThan(0);
+          expect(EMOJI_REGEX.test(val)).toBe(false);
         } else if (typeof val === "object" && val !== null) {
-          assertNoEmptyStrings(val as Record<string, unknown>, fullKey);
+          assertCleanStrings(val as Record<string, unknown>);
         }
       }
     }
 
-    assertNoEmptyStrings(translations.en as unknown as Record<string, unknown>, "en");
-    assertNoEmptyStrings(translations.pt as unknown as Record<string, unknown>, "pt");
+    assertCleanStrings(translations.en as unknown as Record<string, unknown>);
+    assertCleanStrings(translations.pt as unknown as Record<string, unknown>);
+  });
+
+  test("footer copy reflects current Next.js 16 and React 19 stack", () => {
+    expect(translations.en.footer.builtWith).toContain("next.js 16");
+    expect(translations.pt.footer.builtWith).toContain("next.js 16");
   });
 });
