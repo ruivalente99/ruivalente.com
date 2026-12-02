@@ -71,7 +71,7 @@ export function ProjectsSection() {
                   type="button"
                   onClick={handlePrev}
                   className="p-0.5 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
-                  aria-label="previous projects"
+                  aria-label={t.bento.projects.previous}
                 >
                   <ChevronLeft className="w-3 h-3" aria-hidden="true" />
                 </button>
@@ -79,7 +79,7 @@ export function ProjectsSection() {
                   type="button"
                   onClick={handleNext}
                   className="p-0.5 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
-                  aria-label="next projects"
+                  aria-label={t.bento.projects.next}
                 >
                   <ChevronRight className="w-3 h-3" aria-hidden="true" />
                 </button>
@@ -160,7 +160,7 @@ export function ProjectsSection() {
                     >
                       <Globe className="size-3 opacity-70" aria-hidden="true" />
                       <span>{t.bento.projects.demo}</span>
-                      <span className="sr-only"> for {project.title.toLowerCase()} (opens in new tab)</span>
+                      <span className="sr-only"> {project.title.toLowerCase()} {t.bento.projects.newTab}</span>
                     </a>
                     <a
                       href={project.github}
@@ -170,7 +170,7 @@ export function ProjectsSection() {
                     >
                       <SiGithub className="size-3 opacity-70" aria-hidden="true" />
                       <span>{t.bento.projects.source}</span>
-                      <span className="sr-only"> for {project.title.toLowerCase()} (opens in new tab)</span>
+                      <span className="sr-only"> {project.title.toLowerCase()} {t.bento.projects.newTab}</span>
                     </a>
                   </div>
                   <ArrowRight

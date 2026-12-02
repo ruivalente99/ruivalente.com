@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { useData } from "@/lib/hooks/useData";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRouter } from "next/navigation";
+import { useI18n } from "@/lib/i18n/context";
 
 interface Certificate {
   name: string;
@@ -17,6 +18,7 @@ interface Certificate {
 
 export default function CertificatesPage() {
   const router = useRouter();
+  const { t } = useI18n();
   const { data: certificates, isLoading } = useData<Certificate[]>("/api/certificates");
 
   if (isLoading) {
@@ -34,12 +36,12 @@ export default function CertificatesPage() {
             className="mb-6 -ml-2 text-muted-foreground hover:text-foreground lowercase"
           >
             <ArrowLeft className="mr-1.5 size-4" aria-hidden="true" />
-            back
+            {t.common.back}
           </Button>
           <div className="text-center py-12">
             <Award className="mx-auto size-12 text-muted-foreground mb-4" aria-hidden="true" />
-            <h1 className="text-xl font-semibold mb-2">no certificates found</h1>
-            <p className="text-muted-foreground">certificates will appear here when available.</p>
+            <h1 className="text-xl font-semibold mb-2">{t.pages.certificates.emptyTitle}</h1>
+            <p className="text-muted-foreground">{t.pages.certificates.emptyDesc}</p>
           </div>
         </div>
       </div>
@@ -68,28 +70,27 @@ export default function CertificatesPage() {
               size="sm"
               onClick={() => router.back()}
               className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] lowercase"
-              aria-label="back to previous view"
+              aria-label={t.common.backToPrevious}
             >
               <ArrowLeft
                 className="size-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5"
                 aria-hidden="true"
               />
-              <span>back</span>
+              <span>{t.common.back}</span>
             </Button>
 
             <div className="flex flex-col gap-4">
               <div className="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
                 <Award className="size-3.5" aria-hidden="true" />
-                <span>verified credentials</span>
+                <span>{t.pages.certificates.badge}</span>
               </div>
 
               <div className="flex flex-col gap-2">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
-                  certificates &amp; certifications
+                  {t.pages.certificates.title}
                 </h1>
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-                  professional development and continuous learning through industry-recognized
-                  certifications.
+                  {t.pages.certificates.subtitle}
                 </p>
               </div>
             </div>
@@ -120,7 +121,7 @@ export default function CertificatesPage() {
                   {certificate.name.toLowerCase()}
                 </h2>
                 <p className="text-sm text-muted-foreground">
-                  issued by{" "}
+                  {t.pages.certificates.issuedBy}{" "}
                   <span className="font-medium text-foreground/90 lowercase">
                     {certificate.issuer.toLowerCase()}
                   </span>
@@ -140,9 +141,9 @@ export default function CertificatesPage() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-1.5"
                   >
-                    <span>view certificate</span>
+                    <span>{t.pages.certificates.verify}</span>
                     <span className="sr-only">
-                      {" "}for {certificate.name.toLowerCase()} (opens in new tab)
+                      {" "}{certificate.name.toLowerCase()} {t.common.opensNewTab}
                     </span>
                     <ExternalLink className="size-3" aria-hidden="true" />
                   </a>

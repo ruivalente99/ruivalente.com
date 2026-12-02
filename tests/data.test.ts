@@ -85,6 +85,12 @@ describe("Data Integrity & Schema Validation", () => {
       expect(ids).toContain("papyrus");
       expect(ids).toContain("sappientus");
       expect(ids).toContain("imaguncula");
+      expect(ids).toContain("doom-scroll");
+      expect(ids).toContain("bomb-run");
+      expect(ids).toContain("herdr-doomsday-heroes");
+      expect(ids).toContain("herdr-star-wars");
+      expect(ids).toContain("herdr-harry-potter");
+      expect(ids).toContain("herdr-common");
       expect(ids).toContain("lazy-life");
       expect(ids).toContain("cass");
     });

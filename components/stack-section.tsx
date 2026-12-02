@@ -111,43 +111,43 @@ export function StackSection() {
           {t.bento.stack.title.toLowerCase()}
         </h2>
         <div className="flex items-center gap-1.5">
-          <div
-            className="inline-flex items-center rounded-lg border border-border/60 bg-muted/30 p-0.5 text-muted-foreground"
-            role="radiogroup"
-            aria-label="stack display format"
-          >
-            <button
-              type="button"
-              role="radio"
-              aria-checked={viewMode === "icons"}
-              onClick={() => handleModeChange("icons")}
-              className={cn(
-                "h-6 px-1.5 rounded-md text-[11px] font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out cursor-pointer flex items-center gap-1 active:scale-[0.96] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
-                viewMode === "icons"
-                  ? "bg-background text-foreground shadow-2xs font-semibold"
-                  : "hover:text-foreground"
-              )}
-              aria-label="show skill icons"
+            <div
+              className="inline-flex items-center rounded-lg border border-border/60 bg-muted/30 p-0.5 text-muted-foreground"
+              role="radiogroup"
+              aria-label={t.bento.stack.formatLabel}
             >
-              <LayoutGrid className="size-3" aria-hidden="true" />
-              <span className="hidden sm:inline lowercase text-[10px]">icons</span>
-            </button>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={viewMode === "text"}
-              onClick={() => handleModeChange("text")}
-              className={cn(
-                "h-6 px-1.5 rounded-md text-[11px] font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out cursor-pointer flex items-center gap-1 active:scale-[0.96] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
-                viewMode === "text"
-                  ? "bg-background text-foreground shadow-2xs font-semibold"
-                  : "hover:text-foreground"
-              )}
-              aria-label="show skill text"
-            >
-              <Type className="size-3" aria-hidden="true" />
-              <span className="hidden sm:inline lowercase text-[10px]">text</span>
-            </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={viewMode === "icons"}
+                onClick={() => handleModeChange("icons")}
+                className={cn(
+                  "h-6 px-1.5 rounded-md text-[11px] font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out cursor-pointer flex items-center gap-1 active:scale-[0.96] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+                  viewMode === "icons"
+                    ? "bg-background text-foreground shadow-2xs font-semibold"
+                    : "hover:text-foreground"
+                )}
+                aria-label={t.bento.stack.showIcons}
+              >
+                <LayoutGrid className="size-3" aria-hidden="true" />
+                <span className="hidden sm:inline lowercase text-[10px]">{t.bento.stack.icons}</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={viewMode === "text"}
+                onClick={() => handleModeChange("text")}
+                className={cn(
+                  "h-6 px-1.5 rounded-md text-[11px] font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out cursor-pointer flex items-center gap-1 active:scale-[0.96] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+                  viewMode === "text"
+                    ? "bg-background text-foreground shadow-2xs font-semibold"
+                    : "hover:text-foreground"
+                )}
+                aria-label={t.bento.stack.showText}
+              >
+                <Type className="size-3" aria-hidden="true" />
+                <span className="hidden sm:inline lowercase text-[10px]">{t.bento.stack.text}</span>
+              </button>
           </div>
           <Button
             variant="ghost"

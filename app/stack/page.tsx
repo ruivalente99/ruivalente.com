@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useRouter } from "next/navigation";
 import { SiStackblitz as DefaultIcon } from "react-icons/si";
 import { useIconMap } from "@/lib/hooks/useIconMap";
+import { useI18n } from "@/lib/i18n/context";
 import { cn } from "@/lib/utils";
 
 type StackPageMode = "cards" | "tags";
@@ -58,6 +59,7 @@ interface TechCategory {
 
 export default function StackPage() {
   const router = useRouter();
+  const { t } = useI18n();
   const iconMap = useIconMap();
   const viewMode = useSyncExternalStore(
     subscribePageMode,
@@ -105,13 +107,13 @@ export default function StackPage() {
               size="sm"
               onClick={() => router.back()}
               className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] lowercase"
-              aria-label="back to previous view"
+              aria-label={t.common.backToPrevious}
             >
               <ArrowLeft
                 className="size-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5"
                 aria-hidden="true"
               />
-              <span>back</span>
+              <span>{t.common.back}</span>
             </Button>
 
             <div className="flex flex-col gap-5">
@@ -119,13 +121,13 @@ export default function StackPage() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
                   <Layers className="size-3.5" aria-hidden="true" />
-                  <span>engineering stack</span>
+                  <span>{t.pages.stack.badge}</span>
                 </div>
 
                 <div
                   className="inline-flex items-center rounded-lg border border-border/60 bg-muted/30 p-0.5 text-muted-foreground"
                   role="radiogroup"
-                  aria-label="stack display mode"
+                  aria-label={t.bento.stack.formatLabel}
                 >
                   <button
                     type="button"
@@ -138,10 +140,10 @@ export default function StackPage() {
                         ? "bg-background text-foreground shadow-2xs font-semibold"
                         : "hover:text-foreground"
                     )}
-                    aria-label="cards view"
+                    aria-label={t.pages.stack.cardsMode}
                   >
                     <LayoutGrid className="size-3.5" aria-hidden="true" />
-                    <span>cards</span>
+                    <span>{t.pages.stack.cardsMode}</span>
                   </button>
                   <button
                     type="button"
@@ -154,10 +156,10 @@ export default function StackPage() {
                         ? "bg-background text-foreground shadow-2xs font-semibold"
                         : "hover:text-foreground"
                     )}
-                    aria-label="tags view"
+                    aria-label={t.pages.stack.tagsMode}
                   >
                     <Type className="size-3.5" aria-hidden="true" />
-                    <span>tags</span>
+                    <span>{t.pages.stack.tagsMode}</span>
                   </button>
                 </div>
               </div>
@@ -165,11 +167,10 @@ export default function StackPage() {
               {/* Title & Description */}
               <div className="flex flex-col gap-3">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
-                  technical arsenal &amp; tooling
+                  {t.pages.stack.title}
                 </h1>
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-                  curated frameworks, programming languages, system utilities, and autonomous ai
-                  agents driving my daily engineering practice.
+                  {t.pages.stack.subtitle}
                 </p>
               </div>
 
@@ -205,7 +206,10 @@ export default function StackPage() {
                     <span>{category.category.toLowerCase()}</span>
                   </h2>
                   <span className="text-xs font-mono text-muted-foreground">
-                    {category.items.length} {category.items.length === 1 ? "tool" : "tools"}
+                    {category.items.length}{" "}
+                    {category.items.length === 1
+                      ? t.pages.stack.toolSingular
+                      : t.pages.stack.toolPlural}
                   </span>
                 </div>
 

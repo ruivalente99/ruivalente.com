@@ -7,6 +7,7 @@ import { useData } from "@/lib/hooks/useData";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useI18n } from "@/lib/i18n/context";
 
 interface Experience {
   id: string;
@@ -20,6 +21,7 @@ interface Experience {
 
 export default function ExperiencePage() {
   const router = useRouter();
+  const { t } = useI18n();
   const { data: experiences, isLoading } = useData<Experience[]>("/api/experience");
 
   if (isLoading) {
@@ -35,12 +37,12 @@ export default function ExperiencePage() {
             onClick={() => router.back()}
             className="mb-4 lowercase"
           >
-            <ArrowLeft className="size-4 mr-2" /> back
+            <ArrowLeft className="size-4 mr-2" /> {t.common.back}
           </Button>
           <div className="text-center py-12">
-            <h1 className="text-xl font-semibold mb-2">no experience data found</h1>
+            <h1 className="text-xl font-semibold mb-2">{t.pages.experience.emptyTitle}</h1>
             <p className="text-muted-foreground">
-              experience information will appear here when available.
+              {t.pages.experience.emptyDesc}
             </p>
           </div>
         </div>
@@ -71,27 +73,26 @@ export default function ExperiencePage() {
               size="sm"
               onClick={() => router.back()}
               className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] lowercase"
-              aria-label="back to previous view"
+              aria-label={t.common.backToPrevious}
             >
               <ArrowLeft
                 className="size-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5"
                 aria-hidden="true"
               />
-              <span>back</span>
+              <span>{t.common.back}</span>
             </Button>
 
             <div className="flex flex-col gap-4">
               <div className="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
-                <span className="lowercase">career path</span>
+                <span className="lowercase">{t.pages.experience.badge}</span>
               </div>
 
               <div className="flex flex-col gap-2">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
-                  professional experience
+                  {t.pages.experience.title}
                 </h1>
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-                  progressive software engineering career with expertise in react, typescript,
-                  and modern component systems.
+                  {t.pages.experience.subtitle}
                 </p>
               </div>
             </div>

@@ -153,7 +153,7 @@ export function ProfileSection() {
                 className={`size-8 rounded-lg flex items-center justify-center bg-muted/30 hover:bg-muted/70 border border-border/50 text-muted-foreground hover:text-foreground transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.96] shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring ${
                   isDarkSide ? "force-glow" : ""
                 }`}
-                aria-label={`send email to ${profile.email}`}
+                aria-label={`${t.bento.profile.sendEmail} ${profile.email}`}
               >
                 <Mail className="size-3.5" aria-hidden="true" />
                 <span className="sr-only">email</span>
@@ -175,12 +175,12 @@ export function ProfileSection() {
               >
                 <FileText className="size-3.5 opacity-70" aria-hidden="true" />
                 <span className="hidden sm:inline">
-                  {locale === "pt" ? "descarregar currículo" : "download boring resume"}
+                  {t.bento.profile.downloadBoringResume}
                 </span>
                 <span className="sm:hidden">
-                  {locale === "pt" ? "currículo" : "resume"}
+                  {t.bento.profile.shortResume}
                 </span>
-                <span className="sr-only"> (pdf, opens in new tab)</span>
+                <span className="sr-only"> {t.bento.profile.pdfNewTab}</span>
               </button>
             </div>
           </nav>

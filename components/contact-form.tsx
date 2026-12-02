@@ -23,6 +23,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { useI18n } from "@/lib/i18n/context";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -45,6 +46,7 @@ const contactSchema = z.object({
 type ContactFormData = z.infer<typeof contactSchema>;
 
 export function ContactForm() {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -73,11 +75,11 @@ export function ContactForm() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "failed to send message");
+        throw new Error(result.error || t.contact.errorTitle);
       }
 
-      toast.success("message sent successfully!", {
-        description: "thank you for your message. i'll get back to you soon.",
+      toast.success(t.contact.successTitle, {
+        description: t.contact.successDesc,
       });
 
       form.reset();
@@ -85,11 +87,11 @@ export function ContactForm() {
     } catch (error) {
       console.error("Contact form error:", error);
 
-      toast.error("failed to send message", {
+      toast.error(t.contact.errorTitle, {
         description:
           error instanceof Error
             ? error.message.toLowerCase()
-            : "something went wrong. please try again later.",
+            : t.contact.errorFallback,
       });
     } finally {
       setIsSubmitting(false);
@@ -102,18 +104,18 @@ export function ContactForm() {
         <button
           type="button"
           className="relative size-8 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-border/80 text-muted-foreground hover:text-foreground transition-[color,background-color,border-color,transform] duration-150 ease-out flex items-center justify-center cursor-pointer active:scale-[0.96] shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
-          aria-label="contact me"
-          title="contact me"
+          aria-label={t.header.contactMe}
+          title={t.header.contactMe}
         >
           <Mail className="size-3.5" aria-hidden="true" />
-          <span className="sr-only">contact me</span>
+          <span className="sr-only">{t.header.contactMe}</span>
         </button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px] lowercase">
         <DialogHeader>
-          <DialogTitle>get in touch</DialogTitle>
+          <DialogTitle>{t.contact.title}</DialogTitle>
           <DialogDescription>
-            send me a message and i&apos;ll get back to you as soon as possible.
+            {t.contact.description}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -127,10 +129,10 @@ export function ContactForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>name</FormLabel>
+                  <FormLabel>{t.contact.name}</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="your name"
+                      placeholder={t.contact.namePlaceholder}
                       autoComplete="name"
                       className="lowercase"
                       {...field}
@@ -145,10 +147,10 @@ export function ContactForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>email</FormLabel>
+                  <FormLabel>{t.contact.email}</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="your.email@example.com"
+                      placeholder={t.contact.emailPlaceholder}
                       type="email"
                       autoComplete="email"
                       className="lowercase"
@@ -164,10 +166,10 @@ export function ContactForm() {
               name="subject"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>subject</FormLabel>
+                  <FormLabel>{t.contact.subject}</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="what's this about?"
+                      placeholder={t.contact.subjectPlaceholder}
                       className="lowercase"
                       {...field}
                     />
@@ -181,10 +183,10 @@ export function ContactForm() {
               name="message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>message</FormLabel>
+                  <FormLabel>{t.contact.message}</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="tell me more about your project or question..."
+                      placeholder={t.contact.messagePlaceholder}
                       className="min-h-[100px] lowercase"
                       {...field}
                     />
@@ -200,7 +202,7 @@ export function ContactForm() {
                 onClick={() => setOpen(false)}
                 className="lowercase"
               >
-                cancel
+                {t.contact.cancel}
               </Button>
               <Button
                 type="submit"
@@ -210,12 +212,12 @@ export function ContactForm() {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
-                    sending...
+                    {t.contact.sending}
                   </>
                 ) : (
                   <>
                     <Send className="mr-2 size-4" aria-hidden="true" />
-                    send message
+                    {t.contact.send}
                   </>
                 )}
               </Button>

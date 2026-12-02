@@ -7,6 +7,7 @@ import { useData } from "@/lib/hooks/useData";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useI18n } from "@/lib/i18n/context";
 
 interface Education {
   id: string;
@@ -25,6 +26,7 @@ interface Certificate {
 
 export default function EducationPage() {
   const router = useRouter();
+  const { t } = useI18n();
   const { data: education, isLoading: eduLoading } = useData<Education[]>("/api/education");
   const { data: certificates, isLoading: certLoading } = useData<Certificate[]>("/api/certificates");
 
@@ -55,27 +57,27 @@ export default function EducationPage() {
               size="sm"
               onClick={() => router.back()}
               className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] lowercase"
-              aria-label="back to previous view"
+              aria-label={t.common.backToPrevious}
             >
               <ArrowLeft
                 className="size-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5"
                 aria-hidden="true"
               />
-              <span>back</span>
+              <span>{t.common.back}</span>
             </Button>
 
             <div className="flex flex-col gap-4">
               <div className="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
                 <GraduationCap className="size-3.5" aria-hidden="true" />
-                <span>academic background</span>
+                <span>{t.pages.education.badge}</span>
               </div>
 
               <div className="flex flex-col gap-2">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
-                  education &amp; qualifications
+                  {t.pages.education.title}
                 </h1>
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-                  academic degrees, certifications, and specialized technical qualifications.
+                  {t.pages.education.subtitle}
                 </p>
               </div>
             </div>
@@ -90,10 +92,10 @@ export default function EducationPage() {
             <div className="flex items-center justify-between border-b border-border/50 pb-3">
               <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
                 <GraduationCap className="size-4 text-primary" aria-hidden="true" />
-                <span>academic degrees</span>
+                <span>{t.pages.education.degreesHeading}</span>
               </h2>
               <span className="text-xs font-mono text-muted-foreground">
-                {education?.length || 0} degrees
+                {education?.length || 0} {t.pages.education.degreesCountLabel}
               </span>
             </div>
 
@@ -147,10 +149,10 @@ export default function EducationPage() {
             <div className="flex items-center justify-between border-b border-border/50 pb-3">
               <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
                 <Award className="size-4 text-primary" aria-hidden="true" />
-                <span>certifications</span>
+                <span>{t.pages.education.certsHeading}</span>
               </h2>
               <span className="text-xs font-mono text-muted-foreground">
-                {certificates?.length || 0} certified
+                {certificates?.length || 0} {t.pages.education.certsCountLabel}
               </span>
             </div>
 
@@ -176,7 +178,7 @@ export default function EducationPage() {
                       className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary transition-colors focus-visible:outline-hidden focus-visible:underline lowercase"
                       aria-label={`view ${cert.name.toLowerCase()} certificate credential (opens in new tab)`}
                     >
-                      <span>credential</span>
+                      <span>{t.pages.education.credential}</span>
                       <ExternalLink className="size-3" aria-hidden="true" />
                     </a>
                   </div>

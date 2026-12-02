@@ -4,9 +4,11 @@ import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { ArrowLeft, Sparkles, Keyboard, Terminal, Bomb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function EasterEggsPage() {
   const router = useRouter();
+  const { t } = useI18n();
 
   const easterEggs = [
     {
@@ -98,24 +100,24 @@ export default function EasterEggsPage() {
               size="sm"
               onClick={() => router.back()}
               className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] lowercase"
-              aria-label="back to previous view"
+              aria-label={t.common.backToPrevious}
             >
               <ArrowLeft
                 className="size-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5"
                 aria-hidden="true"
               />
-              <span>back</span>
+              <span>{t.common.back}</span>
             </Button>
 
             <div className="flex flex-col gap-4">
               <div className="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
                 <Sparkles className="size-3.5" aria-hidden="true" />
-                <span>hidden features</span>
+                <span>{t.pages.easterEggs.badge}</span>
               </div>
 
               <div className="flex flex-col gap-2">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
-                  easter eggs &amp; secrets
+                  {t.pages.easterEggs.title}
                 </h1>
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
                   interactive terminal shells, retro visual modes, and hidden keyboard sequences

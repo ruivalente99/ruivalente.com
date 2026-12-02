@@ -10,6 +10,7 @@ import { ReactNode } from "react";
 import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { AuthorBio } from "@/components/author-bio";
 import type { Crumb } from "@/lib/structured-data";
+import { useI18n } from "@/lib/i18n/context";
 
 export interface ActionButton {
   label: string;
@@ -61,6 +62,7 @@ export function DetailLayout({
   related,
 }: DetailLayoutProps) {
   const router = useRouter();
+  const { t } = useI18n();
 
   if (isLoading) {
     return <DetailSkeleton />;
@@ -97,13 +99,13 @@ export function DetailLayout({
               size="sm"
               onClick={() => router.back()}
               className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] lowercase"
-              aria-label="back to previous view"
+              aria-label={t.common.backToPrevious}
             >
               <ArrowLeft
                 className="size-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5"
                 aria-hidden="true"
               />
-              <span>back</span>
+              <span>{t.common.back}</span>
             </Button>
 
             <div className="flex flex-col gap-5">
