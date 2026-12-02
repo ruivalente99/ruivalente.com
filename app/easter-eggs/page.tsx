@@ -1,14 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { ArrowLeft, Sparkles, Keyboard, Terminal, Bomb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { useAnimation } from "@/lib/animation/context";
 
 export default function EasterEggsPage() {
   const router = useRouter();
-  const { animationsEnabled } = useAnimation();
 
   const easterEggs = [
     {
@@ -87,11 +85,14 @@ export default function EasterEggsPage() {
         />
 
         <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6 relative z-10">
-          <motion.div
-            initial={animationsEnabled ? { opacity: 0, y: 16 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-          >
+          <div className="reveal-up">
+            <PageBreadcrumbs
+              className="mb-4"
+              crumbs={[
+                { name: "Home", path: "/" },
+                { name: "Easter eggs", path: "/easter-eggs" },
+              ]}
+            />
             <Button
               variant="ghost"
               size="sm"
@@ -122,23 +123,17 @@ export default function EasterEggsPage() {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </header>
 
-      <main className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
+      <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-5">
           {easterEggs.map((egg, index) => (
-            <motion.article
+            <article
               key={egg.title}
-              initial={animationsEnabled ? { opacity: 0, y: 12 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.2,
-                delay: animationsEnabled ? index * 0.05 : 0,
-                ease: "easeOut",
-              }}
-              className="rounded-2xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 p-6 md:p-7 shadow-2xs transition-[border-color,background-color] duration-200 ease-out"
+              style={{ animationDelay: `${index * 60}ms` }}
+              className="reveal-up rounded-2xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 p-6 md:p-7 shadow-2xs transition-[border-color,background-color] duration-200 ease-out"
             >
               <div className="flex items-center gap-3 mb-3">
                 <div className="size-9 rounded-xl bg-muted/50 border border-border/50 flex items-center justify-center text-primary shrink-0">
@@ -214,10 +209,10 @@ export default function EasterEggsPage() {
                   </div>
                 )}
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

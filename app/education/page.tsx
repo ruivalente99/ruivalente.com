@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { ArrowLeft, ExternalLink, GraduationCap, Award, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useData } from "@/lib/hooks/useData";
@@ -42,29 +42,35 @@ export default function EducationPage() {
         />
 
         <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-          >
+          <div className="reveal-up">
+            <PageBreadcrumbs
+              className="mb-4"
+              crumbs={[
+                { name: "Home", path: "/" },
+                { name: "Education", path: "/education" },
+              ]}
+            />
             <Button
               variant="ghost"
               size="sm"
               onClick={() => router.back()}
-              className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] transition-all lowercase"
+              className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] lowercase"
               aria-label="back to previous view"
             >
-              <ArrowLeft className="w-4 h-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5" aria-hidden="true" />
+              <ArrowLeft
+                className="size-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
               <span>back</span>
             </Button>
 
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
-                <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+            <div className="flex flex-col gap-4">
+              <div className="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
+                <GraduationCap className="size-3.5" aria-hidden="true" />
                 <span>academic background</span>
               </div>
 
-              <div className="space-y-2">
+              <div className="flex flex-col gap-2">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
                   education &amp; qualifications
                 </h1>
@@ -73,17 +79,17 @@ export default function EducationPage() {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </header>
 
-      <main className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
-        <div className="space-y-12">
+      <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
+        <div className="flex flex-col gap-12">
           {/* Education Section */}
-          <section className="space-y-5">
+          <section className="flex flex-col gap-5">
             <div className="flex items-center justify-between border-b border-border/50 pb-3">
               <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-primary" aria-hidden="true" />
+                <GraduationCap className="size-4 text-primary" aria-hidden="true" />
                 <span>academic degrees</span>
               </h2>
               <span className="text-xs font-mono text-muted-foreground">
@@ -91,20 +97,19 @@ export default function EducationPage() {
               </span>
             </div>
 
-            <div className="space-y-4">
+            <div className="flex flex-col gap-4">
               {education?.map((edu) => (
-                <motion.article
+                <article
                   key={edu.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  whileHover={{ scale: 1.01 }}
-                  transition={{ duration: 0.2 }}
-                  className="relative group rounded-2xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 p-6 md:p-7 shadow-2xs transition-[border-color,background-color] duration-200 ease-out"
+                  className="reveal-up hover:scale-[1.01] relative group rounded-2xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 p-6 md:p-7 shadow-2xs transition-[border-color,background-color,transform] duration-200 ease-out"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex-1">
                       <h3 className="text-lg md:text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
-                        <Link href={`/education/${edu.id}`} className="focus:outline-none focus-visible:underline">
+                        <Link
+                          href={`/education/${edu.id}`}
+                          className="focus:outline-hidden focus-visible:underline"
+                        >
                           <span className="absolute inset-0" aria-hidden="true" />
                           {edu.degree}
                         </Link>
@@ -121,24 +126,27 @@ export default function EducationPage() {
                         href={edu.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                         aria-label={`visit ${edu.school.toLowerCase()} website (opens in new tab)`}
                       >
-                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                        <ExternalLink className="size-4" aria-hidden="true" />
                       </a>
-                      <ChevronRight className="w-4 h-4 text-muted-foreground pointer-events-none group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                      <ChevronRight
+                        className="size-4 text-muted-foreground pointer-events-none group-hover:translate-x-0.5 transition-transform"
+                        aria-hidden="true"
+                      />
                     </div>
                   </div>
-                </motion.article>
+                </article>
               ))}
             </div>
           </section>
 
           {/* Certificates Section */}
-          <section className="space-y-5">
+          <section className="flex flex-col gap-5">
             <div className="flex items-center justify-between border-b border-border/50 pb-3">
               <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-                <Award className="w-4 h-4 text-primary" aria-hidden="true" />
+                <Award className="size-4 text-primary" aria-hidden="true" />
                 <span>certifications</span>
               </h2>
               <span className="text-xs font-mono text-muted-foreground">
@@ -148,21 +156,15 @@ export default function EducationPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {certificates?.map((cert, index) => (
-                <motion.article
+                <article
                   key={index}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  whileHover={{ scale: 1.01 }}
-                  transition={{ duration: 0.2 }}
-                  className="rounded-xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 p-5 shadow-2xs transition-[border-color,background-color] duration-200 ease-out flex flex-col justify-between"
+                  className="reveal-up hover:scale-[1.01] rounded-xl border border-border/70 hover:border-border bg-card/60 hover:bg-card/90 p-5 shadow-2xs transition-[border-color,background-color,transform] duration-200 ease-out flex flex-col justify-between"
                 >
                   <div>
                     <h3 className="text-base font-semibold tracking-tight text-foreground mb-1">
                       {cert.name}
                     </h3>
-                    <p className="text-sm text-muted-foreground">
-                      {cert.issuer}
-                    </p>
+                    <p className="text-sm text-muted-foreground">{cert.issuer}</p>
                   </div>
 
                   <div className="flex items-center justify-between pt-3 border-t border-border/40 mt-4">
@@ -171,19 +173,19 @@ export default function EducationPage() {
                       href={cert.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:underline lowercase"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary transition-colors focus-visible:outline-hidden focus-visible:underline lowercase"
                       aria-label={`view ${cert.name.toLowerCase()} certificate credential (opens in new tab)`}
                     >
                       <span>credential</span>
-                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      <ExternalLink className="size-3" aria-hidden="true" />
                     </a>
                   </div>
-                </motion.article>
+                </article>
               ))}
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
@@ -193,10 +195,10 @@ function EducationSkeleton() {
     <div className="min-h-screen bg-background text-foreground">
       <div className="border-b border-border/60 bg-muted/20">
         <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6">
             <div className="h-8 w-20 bg-muted rounded-md animate-pulse" />
             <div className="h-5 w-32 bg-muted rounded-full animate-pulse" />
-            <div className="space-y-3">
+            <div className="flex flex-col gap-3">
               <div className="h-10 w-3/4 bg-muted rounded-md animate-pulse" />
               <div className="h-5 w-1/2 bg-muted rounded-md animate-pulse" />
             </div>
@@ -205,13 +207,16 @@ function EducationSkeleton() {
       </div>
 
       <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
-        <div className="space-y-10">
+        <div className="flex flex-col gap-10">
           {[1, 2].map((section) => (
-            <div key={section} className="space-y-4">
+            <div key={section} className="flex flex-col gap-4">
               <div className="h-6 w-36 bg-muted rounded animate-pulse" />
-              <div className="space-y-4">
+              <div className="flex flex-col gap-4">
                 {[1, 2].map((i) => (
-                  <div key={i} className="p-6 rounded-2xl border border-border/70 bg-card/60 space-y-3">
+                  <div
+                    key={i}
+                    className="p-6 rounded-2xl border border-border/70 bg-card/60 flex flex-col gap-3"
+                  >
                     <Skeleton className="h-6 w-2/3" />
                     <Skeleton className="h-4 w-1/3" />
                   </div>

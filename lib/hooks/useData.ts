@@ -1,7 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useTheme } from "next-themes";
+import { useInitialData } from "@/lib/hooks/initial-data";
+import { useIsDarkSide } from "@/lib/hooks/use-is-dark-side";
 
 interface FetchState<T> {
   data: T | null;
@@ -30,17 +31,18 @@ async function fetchData<T>(url: string, signal?: AbortSignal): Promise<T> {
 }
 
 export function useData<T>(url: string): FetchState<T> {
-  const { theme } = useTheme();
+  const isDarkSide = useIsDarkSide();
+  const initialData = useInitialData();
 
-  const isDarkSide = theme === "dark-side";
   const apiUrl =
     isDarkSide && !url.includes("/dark-side/")
       ? url.replace("/api/", "/api/dark-side/")
       : url;
 
   const { data, isLoading, error } = useQuery<T, Error>({
-    queryKey: [apiUrl, theme],
+    queryKey: [apiUrl],
     queryFn: ({ signal }) => fetchData<T>(apiUrl, signal),
+    initialData: initialData[apiUrl] as T | undefined,
     staleTime: 1000 * 60 * 5,
     retry: (failureCount, err) => {
       if (err.name === "AbortError" || err.name === "TimeoutError") {

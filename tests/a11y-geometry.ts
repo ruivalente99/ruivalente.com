@@ -46,6 +46,7 @@ const THEMES = [
 
 const ROUTES = [
   "/",
+  "/about",
   "/experience",
   "/experience/xelerate-2025",
   "/education",

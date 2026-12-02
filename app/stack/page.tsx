@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { motion } from "framer-motion";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 import { ArrowLeft, Layers, Sparkles, type LucideIcon, LayoutGrid, Type } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useData } from "@/lib/hooks/useData";
@@ -91,28 +91,34 @@ export default function StackPage() {
         />
 
         <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-          >
+          <div className="reveal-up">
+            <PageBreadcrumbs
+              className="mb-4"
+              crumbs={[
+                { name: "Home", path: "/" },
+                { name: "Tech stack", path: "/stack" },
+              ]}
+            />
             {/* Standardized Back Navigation */}
             <Button
               variant="ghost"
               size="sm"
               onClick={() => router.back()}
-              className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] transition-all lowercase"
+              className="group mb-6 -ml-2 text-muted-foreground hover:text-foreground active:scale-[0.96] lowercase"
               aria-label="back to previous view"
             >
-              <ArrowLeft className="w-4 h-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5" aria-hidden="true" />
+              <ArrowLeft
+                className="size-4 mr-1.5 transition-transform duration-150 group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
               <span>back</span>
             </Button>
 
-            <div className="space-y-5">
+            <div className="flex flex-col gap-5">
               {/* Type Micro-Badge & Mode Toggle */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-muted/60 border border-border/50 text-muted-foreground">
-                  <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Layers className="size-3.5" aria-hidden="true" />
                   <span>engineering stack</span>
                 </div>
 
@@ -124,45 +130,46 @@ export default function StackPage() {
                   <button
                     type="button"
                     role="radio"
-                    aria-checked={viewMode === 'cards'}
-                    onClick={() => handleModeChange('cards')}
+                    aria-checked={viewMode === "cards"}
+                    onClick={() => handleModeChange("cards")}
                     className={cn(
-                      "h-7 px-2.5 rounded-md text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 active:scale-95",
-                      viewMode === 'cards'
+                      "h-7 px-2.5 rounded-md text-xs font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out cursor-pointer flex items-center gap-1.5 active:scale-[0.96] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+                      viewMode === "cards"
                         ? "bg-background text-foreground shadow-2xs font-semibold"
                         : "hover:text-foreground"
                     )}
                     aria-label="cards view"
                   >
-                    <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+                    <LayoutGrid className="size-3.5" aria-hidden="true" />
                     <span>cards</span>
                   </button>
                   <button
                     type="button"
                     role="radio"
-                    aria-checked={viewMode === 'tags'}
-                    onClick={() => handleModeChange('tags')}
+                    aria-checked={viewMode === "tags"}
+                    onClick={() => handleModeChange("tags")}
                     className={cn(
-                      "h-7 px-2.5 rounded-md text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 active:scale-95",
-                      viewMode === 'tags'
+                      "h-7 px-2.5 rounded-md text-xs font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out cursor-pointer flex items-center gap-1.5 active:scale-[0.96] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+                      viewMode === "tags"
                         ? "bg-background text-foreground shadow-2xs font-semibold"
                         : "hover:text-foreground"
                     )}
                     aria-label="tags view"
                   >
-                    <Type className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Type className="size-3.5" aria-hidden="true" />
                     <span>tags</span>
                   </button>
                 </div>
               </div>
 
               {/* Title & Description */}
-              <div className="space-y-3">
+              <div className="flex flex-col gap-3">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
                   technical arsenal &amp; tooling
                 </h1>
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-                  curated frameworks, programming languages, system utilities, and autonomous ai agents driving my daily engineering practice.
+                  curated frameworks, programming languages, system utilities, and autonomous ai
+                  agents driving my daily engineering practice.
                 </p>
               </div>
 
@@ -179,22 +186,22 @@ export default function StackPage() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </header>
 
       {/* Main Content Area */}
-      <main className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
-        <div className="space-y-12">
+      <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
+        <div className="flex flex-col gap-12">
           {stack?.map((category) => {
             const isAi = category.category.toLowerCase().includes("ai");
             const sectionId = category.category.toLowerCase().replace(/\s+/g, "-");
 
             return (
-              <section key={category.category} id={sectionId} className="space-y-5 scroll-mt-20">
+              <section key={category.category} id={sectionId} className="flex flex-col gap-5 scroll-mt-20">
                 <div className="flex items-center justify-between border-b border-border/50 pb-3">
                   <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-                    {isAi && <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />}
+                    {isAi && <Sparkles className="size-4 text-primary" aria-hidden="true" />}
                     <span>{category.category.toLowerCase()}</span>
                   </h2>
                   <span className="text-xs font-mono text-muted-foreground">
@@ -202,10 +209,12 @@ export default function StackPage() {
                   </span>
                 </div>
 
-                {viewMode === 'cards' ? (
+                {viewMode === "cards" ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {category.items.map((tech) => {
-                      const Icon = (iconMap[tech.icon.toLowerCase() as keyof typeof iconMap] || DefaultIcon) as LucideIcon;
+                      const Icon = (iconMap[
+                        tech.icon.toLowerCase() as keyof typeof iconMap
+                      ] || DefaultIcon) as LucideIcon;
 
                       return (
                         <article
@@ -221,13 +230,13 @@ export default function StackPage() {
                             <div className="flex items-center gap-3 mb-3">
                               <div
                                 className={cn(
-                                  "w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border transition-colors",
+                                  "size-10 rounded-lg flex items-center justify-center shrink-0 border transition-colors",
                                   isAi
                                     ? "bg-primary/10 border-primary/30 text-primary"
                                     : "bg-muted/60 border-border/50 text-foreground group-hover:bg-muted"
                                 )}
                               >
-                                <Icon className="w-5 h-5" aria-hidden="true" />
+                                <Icon className="size-5" aria-hidden="true" />
                               </div>
                               <div>
                                 <h3 className="text-base font-semibold tracking-tight text-foreground">
@@ -259,20 +268,24 @@ export default function StackPage() {
                 ) : (
                   <div className="flex flex-wrap gap-2.5 p-4 rounded-xl border border-border/60 bg-card/40">
                     {category.items.map((tech) => {
-                      const Icon = (iconMap[tech.icon.toLowerCase() as keyof typeof iconMap] || DefaultIcon) as LucideIcon;
+                      const Icon = (iconMap[
+                        tech.icon.toLowerCase() as keyof typeof iconMap
+                      ] || DefaultIcon) as LucideIcon;
 
                       return (
                         <div
                           key={tech.name}
                           className={cn(
-                            "inline-flex items-center gap-2 px-3 py-2 rounded-lg border transition-all duration-150 text-xs font-mono",
+                            "inline-flex items-center gap-2 px-3 py-2 rounded-lg border transition-colors duration-150 text-xs font-mono",
                             isAi
                               ? "bg-primary/10 border-primary/40 text-primary shadow-2xs"
                               : "bg-muted/40 hover:bg-muted/70 border-border/60 text-foreground"
                           )}
                         >
-                          <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          <span className="font-medium text-foreground">{tech.name.toLowerCase()}</span>
+                          <Icon className="size-4 shrink-0" aria-hidden="true" />
+                          <span className="font-medium text-foreground">
+                            {tech.name.toLowerCase()}
+                          </span>
                           <span className="text-muted-foreground border-l border-border/50 pl-2">
                             {tech.description.toLowerCase()}
                           </span>
@@ -285,7 +298,7 @@ export default function StackPage() {
             );
           })}
         </div>
-      </main>
+      </div>
     </div>
   );
 }
@@ -295,10 +308,10 @@ function StackSkeleton() {
     <div className="min-h-screen bg-background text-foreground lowercase">
       <div className="border-b border-border/60 bg-muted/20">
         <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6">
             <div className="h-8 w-20 bg-muted rounded-md animate-pulse" />
             <div className="h-5 w-32 bg-muted rounded-full animate-pulse" />
-            <div className="space-y-3">
+            <div className="flex flex-col gap-3">
               <div className="h-10 w-3/4 bg-muted rounded-md animate-pulse" />
               <div className="h-5 w-1/2 bg-muted rounded-md animate-pulse" />
             </div>
@@ -312,15 +325,18 @@ function StackSkeleton() {
       </div>
 
       <div className="container max-w-5xl mx-auto py-10 md:py-14 px-4 sm:px-6">
-        <div className="space-y-10">
+        <div className="flex flex-col gap-10">
           {[1, 2, 3].map((section) => (
-            <div key={section} className="space-y-4">
+            <div key={section} className="flex flex-col gap-4">
               <div className="h-6 w-36 bg-muted rounded animate-pulse" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="p-5 rounded-xl border border-border/70 bg-card/60 space-y-4">
+                  <div
+                    key={i}
+                    className="p-5 rounded-xl border border-border/70 bg-card/60 flex flex-col gap-4"
+                  >
                     <div className="flex items-center gap-3">
-                      <Skeleton className="w-10 h-10 rounded-lg" />
+                      <Skeleton className="size-10 rounded-lg" />
                       <Skeleton className="h-5 w-32" />
                     </div>
                     <Skeleton className="h-4 w-full" />
